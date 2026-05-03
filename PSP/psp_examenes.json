@@ -1,0 +1,1618 @@
+{
+  "version": "1.0",
+  "updatedAt": "2025-10-19",
+  "examenes": [
+    {
+      "id": 1,
+      "titulo": "Examen 1",
+      "teoria": [
+  {
+    "id": 1,
+    "pregunta": "¿Qué método inicia la ejecución de un hilo?",
+    "opciones": {
+      "A": "run()",
+      "B": "start()",
+      "C": "execute()",
+      "D": "launch()"
+    },
+    "correcta": "B",
+    "explicacion": "start() inicia el hilo en un nuevo contexto de ejecución."
+  },
+  {
+    "id": 2,
+    "pregunta": "¿Qué interfaz es usada comúnmente para hilos en Java?",
+    "opciones": {
+      "A": "Runnable",
+      "B": "Callable",
+      "C": "Threadable",
+      "D": "Future"
+    },
+    "correcta": "A",
+    "explicacion": "Runnable define el método run() y es ampliamente usada para crear hilos."
+  },
+  {
+    "id": 3,
+    "pregunta": "¿Qué clase permite el envío de texto por un socket?",
+    "opciones": {
+      "A": "BufferedReader",
+      "B": "PrintWriter",
+      "C": "Scanner",
+      "D": "InputStream"
+    },
+    "correcta": "B",
+    "explicacion": "PrintWriter se usa comúnmente para escribir en sockets."
+  },
+  {
+    "id": 4,
+    "pregunta": "¿Qué palabra clave garantiza exclusión mutua?",
+    "opciones": {
+      "A": "static",
+      "B": "volatile",
+      "C": "synchronized",
+      "D": "final"
+    },
+    "correcta": "C",
+    "explicacion": "synchronized asegura que solo un hilo pueda acceder al recurso."
+  },
+  {
+    "id": 5,
+    "pregunta": "¿Qué excepción lanza Thread.sleep() si se interrumpe?",
+    "opciones": {
+      "A": "TimeoutException",
+      "B": "SleepException",
+      "C": "InterruptedException",
+      "D": "IOException"
+    },
+    "correcta": "C",
+    "explicacion": "InterruptedException es lanzada si un hilo es interrumpido mientras duerme."
+  },
+  {
+    "id": 6,
+    "pregunta": "¿Qué método se usa para hacer dormir un hilo?",
+    "opciones": {
+      "A": "Thread.wait()",
+      "B": "Thread.rest()",
+      "C": "Thread.sleep()",
+      "D": "Thread.pause()"
+    },
+    "correcta": "C",
+    "explicacion": "Thread.sleep() detiene temporalmente la ejecución del hilo actual."
+  },
+  {
+    "id": 7,
+    "pregunta": "¿Cuál es la clase base para trabajar con hilos?",
+    "opciones": {
+      "A": "Runnable",
+      "B": "Executor",
+      "C": "Thread",
+      "D": "Callable"
+    },
+    "correcta": "C",
+    "explicacion": "Thread es la clase base que representa un hilo de ejecución."
+  },
+  {
+    "id": 8,
+    "pregunta": "¿Qué método finaliza un ExecutorService?",
+    "opciones": {
+      "A": "close()",
+      "B": "terminate()",
+      "C": "end()",
+      "D": "shutdown()"
+    },
+    "correcta": "D",
+    "explicacion": "shutdown() detiene la recepción de nuevas tareas en el Executor."
+  },
+  {
+    "id": 9,
+    "pregunta": "¿Qué interfaz permite devolver un valor desde un hilo?",
+    "opciones": {
+      "A": "Runnable",
+      "B": "Callable",
+      "C": "Thread",
+      "D": "Supplier"
+    },
+    "correcta": "B",
+    "explicacion": "Callable permite retornar valores y lanzar excepciones."
+  },
+  {
+    "id": 10,
+    "pregunta": "¿Qué clase permite obtener el resultado de un Callable?",
+    "opciones": {
+      "A": "Result",
+      "B": "Future",
+      "C": "Promise",
+      "D": "Task"
+    },
+    "correcta": "B",
+    "explicacion": "Future es una representación del resultado futuro de un Callable."
+  },
+  {
+    "id": 11,
+    "pregunta": "¿Qué es un hilo demonio?",
+    "opciones": {
+      "A": "Un hilo con baja prioridad",
+      "B": "Un hilo que termina automáticamente cuando finaliza el programa",
+      "C": "Un hilo que lanza excepciones",
+      "D": "Un hilo de segundo plano sin acceso a memoria"
+    },
+    "correcta": "B",
+    "explicacion": "Un hilo demonio se cierra cuando terminan los hilos principales."
+  },
+  {
+    "id": 12,
+    "pregunta": "¿Qué método interrumpe un hilo?",
+    "opciones": {
+      "A": "terminate()",
+      "B": "notify()",
+      "C": "interrupt()",
+      "D": "stop()"
+    },
+    "correcta": "C",
+    "explicacion": "interrupt() solicita la interrupción de un hilo."
+  },
+  {
+    "id": 13,
+    "pregunta": "¿Qué palabra clave se usa para esperar una notificación?",
+    "opciones": {
+      "A": "sleep",
+      "B": "wait",
+      "C": "pause",
+      "D": "block"
+    },
+    "correcta": "B",
+    "explicacion": "wait() pone un hilo en espera hasta que otro hilo lo notifique."
+  },
+  {
+    "id": 14,
+    "pregunta": "¿Qué método lanza un hilo desde Runnable?",
+    "opciones": {
+      "A": "r.run()",
+      "B": "new Thread(r).start()",
+      "C": "Thread.execute(r)",
+      "D": "Runnable.start()"
+    },
+    "correcta": "B",
+    "explicacion": "Runnable se ejecuta al pasar a un objeto Thread y llamar start()."
+  },
+  {
+    "id": 15,
+    "pregunta": "¿Qué clase permite crear tareas periódicas?",
+    "opciones": {
+      "A": "ExecutorService",
+      "B": "ScheduledExecutorService",
+      "C": "FutureTask",
+      "D": "DaemonService"
+    },
+    "correcta": "B",
+    "explicacion": "ScheduledExecutorService permite programar tareas repetitivas."
+  },
+  {
+    "id": 16,
+    "pregunta": "¿Qué método se usa para esperar la finalización de un hilo?",
+    "opciones": {
+      "A": "sleep()",
+      "B": "pause()",
+      "C": "join()",
+      "D": "wait()"
+    },
+    "correcta": "C",
+    "explicacion": "join() bloquea el hilo actual hasta que otro hilo finalice."
+  },
+  {
+    "id": 17,
+    "pregunta": "¿Qué significa concurrencia en programación?",
+    "opciones": {
+      "A": "Ejecutar código en orden secuencial",
+      "B": "Ejecutar varias tareas a la vez",
+      "C": "Esperar eventos de entrada",
+      "D": "Ejecutar métodos recursivos"
+    },
+    "correcta": "B",
+    "explicacion": "La concurrencia permite ejecutar múltiples procesos de forma simultánea."
+  },
+  {
+    "id": 18,
+    "pregunta": "¿Qué clase se usa para control de concurrencia con tokens?",
+    "opciones": {
+      "A": "Semaphore",
+      "B": "ThreadPool",
+      "C": "AtomicInteger",
+      "D": "ForkJoinPool"
+    },
+    "correcta": "A",
+    "explicacion": "Semaphore controla el acceso limitado a recursos compartidos."
+  },
+  {
+    "id": 19,
+    "pregunta": "¿Qué clase permite sincronizar hilos con una cuenta regresiva?",
+    "opciones": {
+      "A": "CountDownLatch",
+      "B": "Semaphore",
+      "C": "Timer",
+      "D": "AtomicInteger"
+    },
+    "correcta": "A",
+    "explicacion": "CountDownLatch permite que un hilo espere hasta que otros completen tareas."
+  },
+  {
+    "id": 20,
+    "pregunta": "¿Qué clase se usa para sincronizar acceso a una variable?",
+    "opciones": {
+      "A": "AtomicInteger",
+      "B": "Integer",
+      "C": "Double",
+      "D": "ThreadLock"
+    },
+    "correcta": "A",
+    "explicacion": "AtomicInteger permite operaciones atómicas sin necesidad de sincronización manual."
+  }
+],
+      "huecos": [
+  {
+    "id": "h1",
+    "frase": "public class ContadorSeguro { private int valor = 0; public ___ void incrementar() { valor++; } }",
+    "solucion": "synchronized",
+    "intentos": 0
+  },
+  {
+    "id": "h2",
+    "frase": "ExecutorService pool = Executors.___(5);",
+    "solucion": "newFixedThreadPool",
+    "intentos": 0
+  },
+  {
+    "id": "h3",
+    "frase": "Thread hilo = new Thread(() -> System.out.println(\"Hola\")); hilo.___();",
+    "solucion": "start",
+    "intentos": 0
+  },
+  {
+    "id": "h4",
+    "frase": "Socket cliente = new Socket(\"localhost\", ___);",
+    "solucion": "5000",
+    "intentos": 0
+  },
+  {
+    "id": "h5",
+    "frase": "BufferedReader in = new BufferedReader(new ___(cliente.getInputStream()));",
+    "solucion": "InputStreamReader",
+    "intentos": 0
+  },
+  {
+    "id": "h6",
+    "frase": "PrintWriter out = new PrintWriter(cliente.___(), true);",
+    "solucion": "getOutputStream",
+    "intentos": 0
+  },
+  {
+    "id": "h7",
+    "frase": "new ProcessBuilder(\"___\").start();",
+    "solucion": "notepad.exe",
+    "intentos": 0
+  },
+  {
+    "id": "h8",
+    "frase": "Callable<String> tarea = () -> { Thread.sleep(500); return ___; };",
+    "solucion": "\"Hecho\"",
+    "intentos": 0
+  },
+  {
+    "id": "h9",
+    "frase": "Future<String> fut = executor.___(tarea);",
+    "solucion": "submit",
+    "intentos": 0
+  },
+  {
+    "id": "h10",
+    "frase": "executor.___(); // impide nuevas tareas y espera finalización",
+    "solucion": "shutdown",
+    "intentos": 0
+  },
+  {
+    "id": "h11",
+    "frase": "synchronized(___) { monitor.wait(); }",
+    "solucion": "monitor",
+    "intentos": 0
+  },
+  {
+    "id": "h12",
+    "frase": "monitor.___(); // despierta un hilo que espera",
+    "solucion": "notify",
+    "intentos": 0
+  },
+  {
+    "id": "h13",
+    "frase": "Thread.sleep(___);",
+    "solucion": "1000",
+    "intentos": 0
+  },
+  {
+    "id": "h14",
+    "frase": "Files.___(Paths.get(\"datos.txt\"), contenido, StandardCharsets.UTF_8);",
+    "solucion": "writeString",
+    "intentos": 0
+  },
+  {
+    "id": "h15",
+    "frase": "String text = Files.___(Paths.get(\"datos.txt\"), StandardCharsets.UTF_8);",
+    "solucion": "readString",
+    "intentos": 0
+  },
+  {
+    "id": "h16",
+    "frase": "ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(\"obj.dat\")); oos.___(obj);",
+    "solucion": "writeObject",
+    "intentos": 0
+  },
+  {
+    "id": "h17",
+    "frase": "ObjectInputStream ois = new ObjectInputStream(new FileInputStream(\"obj.dat\")); MyObj m = (MyObj) ois.___();",
+    "solucion": "readObject",
+    "intentos": 0
+  },
+  {
+    "id": "h18",
+    "frase": "Path ruta = Paths.___(\"carpeta\");",
+    "solucion": "get",
+    "intentos": 0
+  },
+  {
+    "id": "h19",
+    "frase": "List<Path> archivos = Files.___(ruta);",
+    "solucion": "list",
+    "intentos": 0
+  },
+  {
+    "id": "h20",
+    "frase": "int exitCode = proceso.___(); // espera a que termine y devuelve código",
+    "solucion": "waitFor",
+    "intentos": 0
+  }
+],
+      "desarrollos": [
+  {
+    "id": "d1",
+    "enunciado": "Implementa un hilo que imprima 'Hola desde el hilo' 5 veces usando Thread.",
+    "solucion": "publicclassMiHiloextendsThread{publicvoidrun(){for(inti=0;i<5;i++){System.out.println(\"Hola desde el hilo\");}}}",
+    "ayuda": "public class MiHilo extends Thread {\n  public void run() {\n    for (int i = 0; i < 5; i++) {\n      System.out.println(\"Hola desde el hilo\");\n    }\n  }\n}"
+  },
+  {
+    "id": "d2",
+    "enunciado": "Crea un Runnable que imprima 'PSP en ejecución' y lo ejecute en un Thread.",
+    "solucion": "Runnabler=()->System.out.println(\"PSP en ejecución\");newThread(r).start();",
+    "ayuda": "Runnable r = () -> System.out.println(\"PSP en ejecución\");\nnew Thread(r).start();"
+  },
+  {
+    "id": "d3",
+    "enunciado": "Ejecuta 3 tareas en paralelo usando un pool de 3 hilos con ExecutorService.",
+    "solucion": "ExecutorServicepool=Executors.newFixedThreadPool(3);for(inti=1;i<=3;i++){intt=i;pool.submit(()->System.out.println(\"Tarea\"+t));}pool.shutdown();",
+    "ayuda": "ExecutorService pool = Executors.newFixedThreadPool(3);\nfor (int i = 1; i <= 3; i++) {\n  int t = i;\n  pool.submit(() -> System.out.println(\"Tarea \" + t));\n}\npool.shutdown();"
+  },
+  {
+    "id": "d4",
+    "enunciado": "Lanza notepad.exe desde Java con ProcessBuilder y muestra el código de salida.",
+    "solucion": "Processp=newProcessBuilder(\"notepad.exe\").start();intc=p.waitFor();System.out.println(c);",
+    "ayuda": "Process p = new ProcessBuilder(\"notepad.exe\").start();\nint c = p.waitFor();\nSystem.out.println(c);"
+  },
+ {
+  "id": "d5",
+  "enunciado": "Crea un servidor HTTP que escuche en el puerto 8000 y devuelva 'Hola desde el servidor'.",
+  "solucion": "HttpServerserver=HttpServer.create(newInetSocketAddress(8000),0);server.createContext(\"/\",h->{Stringr=\"Hola desde el servidor\";h.sendResponseHeaders(200,r.length());h.getResponseBody().write(r.getBytes());h.getResponseBody().close();});server.start();",
+  "ayuda": "HttpServer server = HttpServer.create(new InetSocketAddress(8000), 0);\nserver.createContext(\"/\", exchange -> {\n  String response = \"Hola desde el servidor\";\n  exchange.sendResponseHeaders(200, response.length());\n  exchange.getResponseBody().write(response.getBytes());\n  exchange.getResponseBody().close();\n});\nserver.start();"
+}
+]
+    },
+    {
+      "id": 2,
+      "titulo": "Examen 2",
+      "teoria": [
+  {
+    "id": 1,
+    "pregunta": "¿Qué clase en Java permite crear hilos heredando directamente?",
+    "opciones": {
+      "A": "Runnable",
+      "B": "Executor",
+      "C": "Thread",
+      "D": "FutureTask"
+    },
+    "correcta": "C",
+    "explicacion": "Thread es la clase que se puede extender para crear un hilo."
+  },
+  {
+    "id": 2,
+    "pregunta": "¿Qué método devuelve el hilo actual que está ejecutando el código?",
+    "opciones": {
+      "A": "getCurrentThread()",
+      "B": "Thread.running()",
+      "C": "Thread.currentThread()",
+      "D": "Thread.now()"
+    },
+    "correcta": "C",
+    "explicacion": "Thread.currentThread() devuelve el hilo que está en ejecución."
+  },
+  {
+    "id": 3,
+    "pregunta": "¿Qué palabra clave permite sincronizar métodos en Java?",
+    "opciones": {
+      "A": "threaded",
+      "B": "exclusive",
+      "C": "synchronized",
+      "D": "mutex"
+    },
+    "correcta": "C",
+    "explicacion": "synchronized se usa para asegurar la exclusión mutua."
+  },
+  {
+    "id": 4,
+    "pregunta": "¿Qué interfaz permite lanzar excepciones y devolver valores?",
+    "opciones": {
+      "A": "Runnable",
+      "B": "Callable",
+      "C": "Future",
+      "D": "Task"
+    },
+    "correcta": "B",
+    "explicacion": "Callable permite retornar resultados y lanzar excepciones."
+  },
+  {
+    "id": 5,
+    "pregunta": "¿Qué objeto se utiliza para esperar resultados de un hilo con Callable?",
+    "opciones": {
+      "A": "Future",
+      "B": "Executor",
+      "C": "Thread",
+      "D": "Scheduler"
+    },
+    "correcta": "A",
+    "explicacion": "Future representa un resultado pendiente de una tarea asíncrona."
+  },
+  {
+    "id": 6,
+    "pregunta": "¿Qué clase se usa para ejecutar procesos del sistema?",
+    "opciones": {
+      "A": "ThreadLauncher",
+      "B": "ProcessBuilder",
+      "C": "ShellExecutor",
+      "D": "CommandRunner"
+    },
+    "correcta": "B",
+    "explicacion": "ProcessBuilder se utiliza para lanzar procesos externos desde Java."
+  },
+  {
+    "id": 7,
+    "pregunta": "¿Cuál es el objetivo principal de un ExecutorService?",
+    "opciones": {
+      "A": "Cerrar archivos",
+      "B": "Ejecutar hilos de manera manual",
+      "C": "Gestionar un pool de hilos",
+      "D": "Medir el tiempo de ejecución"
+    },
+    "correcta": "C",
+    "explicacion": "ExecutorService gestiona hilos desde un pool evitando la creación manual de threads."
+  },
+  {
+    "id": 8,
+    "pregunta": "¿Qué hace el método shutdown() en un ExecutorService?",
+    "opciones": {
+      "A": "Termina todos los hilos de forma inmediata",
+      "B": "Evita que se acepten nuevas tareas",
+      "C": "Suspende el sistema",
+      "D": "Elimina todas las tareas anteriores"
+    },
+    "correcta": "B",
+    "explicacion": "shutdown() evita nuevas tareas pero permite que las actuales terminen."
+  },
+  {
+    "id": 9,
+    "pregunta": "¿Qué excepción se lanza si un hilo espera más de lo debido con Future.get()?",
+    "opciones": {
+      "A": "IOException",
+      "B": "TimeoutException",
+      "C": "IllegalThreadStateException",
+      "D": "ExecutionException"
+    },
+    "correcta": "B",
+    "explicacion": "TimeoutException se lanza si se supera el tiempo límite de espera."
+  },
+  {
+    "id": 10,
+    "pregunta": "¿Qué clase controla el acceso a una sección crítica usando tokens?",
+    "opciones": {
+      "A": "AtomicInteger",
+      "B": "Semaphore",
+      "C": "Barrier",
+      "D": "Mutex"
+    },
+    "correcta": "B",
+    "explicacion": "Semaphore controla el acceso a recursos limitados mediante permisos."
+  },
+  {
+    "id": 11,
+    "pregunta": "¿Qué clase permite coordinar múltiples hilos hasta que todos lleguen a un punto común?",
+    "opciones": {
+      "A": "ThreadGroup",
+      "B": "CountDownLatch",
+      "C": "ScheduledExecutor",
+      "D": "BarrierSync"
+    },
+    "correcta": "B",
+    "explicacion": "CountDownLatch espera hasta que se cuente a cero desde varios hilos."
+  },
+  {
+    "id": 12,
+    "pregunta": "¿Qué clase de Java permite programar tareas con retardo?",
+    "opciones": {
+      "A": "ExecutorService",
+      "B": "ScheduledExecutorService",
+      "C": "Thread",
+      "D": "Timer"
+    },
+    "correcta": "B",
+    "explicacion": "ScheduledExecutorService permite ejecutar tareas con retraso o periódicamente."
+  },
+  {
+    "id": 13,
+    "pregunta": "¿Qué método finaliza un proceso externo iniciado con ProcessBuilder?",
+    "opciones": {
+      "A": "stop()",
+      "B": "shutdown()",
+      "C": "destroy()",
+      "D": "exit()"
+    },
+    "correcta": "C",
+    "explicacion": "destroy() finaliza el proceso asociado."
+  },
+  {
+    "id": 14,
+    "pregunta": "¿Qué método se usa para leer la salida de un proceso externo?",
+    "opciones": {
+      "A": "getOutputStream()",
+      "B": "getInputStream()",
+      "C": "read()",
+      "D": "listen()"
+    },
+    "correcta": "B",
+    "explicacion": "getInputStream() permite leer lo que el proceso escribe en su salida estándar."
+  },
+  {
+    "id": 15,
+    "pregunta": "¿Qué clase permite trabajar con sockets de cliente?",
+    "opciones": {
+      "A": "ServerSocket",
+      "B": "Socket",
+      "C": "StreamSocket",
+      "D": "ClientServer"
+    },
+    "correcta": "B",
+    "explicacion": "Socket se usa para conexiones cliente a servidor mediante red."
+  },
+  {
+    "id": 16,
+    "pregunta": "¿Qué clase se usa para implementar un servidor de sockets?",
+    "opciones": {
+      "A": "SocketServer",
+      "B": "InetServer",
+      "C": "ServerSocket",
+      "D": "ThreadedServer"
+    },
+    "correcta": "C",
+    "explicacion": "ServerSocket espera conexiones entrantes en el lado del servidor."
+  },
+  {
+    "id": 17,
+    "pregunta": "¿Qué clase proporciona operaciones atómicas sobre variables enteras?",
+    "opciones": {
+      "A": "IntegerWrapper",
+      "B": "AtomicInteger",
+      "C": "ConcurrentInteger",
+      "D": "SafeInteger"
+    },
+    "correcta": "B",
+    "explicacion": "AtomicInteger ofrece operaciones atómicas sin necesidad de sincronización manual."
+  },
+  {
+    "id": 18,
+    "pregunta": "¿Qué método hace que un hilo espere por otro?",
+    "opciones": {
+      "A": "join()",
+      "B": "sync()",
+      "C": "pause()",
+      "D": "await()"
+    },
+    "correcta": "A",
+    "explicacion": "join() hace que un hilo espere hasta que otro termine."
+  },
+  {
+    "id": 19,
+    "pregunta": "¿Cuál es el propósito de la clase ThreadGroup?",
+    "opciones": {
+      "A": "Crear hilos",
+      "B": "Controlar acceso a memoria",
+      "C": "Agrupar varios hilos para gestionarlos juntos",
+      "D": "Heredar propiedades entre hilos"
+    },
+    "correcta": "C",
+    "explicacion": "ThreadGroup permite gestionar múltiples hilos como una unidad."
+  },
+  {
+    "id": 20,
+    "pregunta": "¿Qué clase permite dividir tareas recursivamente para usar múltiples núcleos?",
+    "opciones": {
+      "A": "Executor",
+      "B": "ThreadPoolExecutor",
+      "C": "ForkJoinPool",
+      "D": "AtomicPool"
+    },
+    "correcta": "C",
+    "explicacion": "ForkJoinPool divide tareas en subtareas para procesarlas en paralelo."
+  }
+],
+      "huecos": [
+  {
+    "id": "h1",
+    "frase": "Thread t = new ___(() -> System.out.println(\"Inicio\")); t.start();",
+    "solucion": "Thread",
+    "intentos": 0
+  },
+  {
+    "id": "h2",
+    "frase": "Runnable tarea = () -> System.out.println(\"Ejecutando\"); new Thread(tarea).___();",
+    "solucion": "start",
+    "intentos": 0
+  },
+  {
+    "id": "h3",
+    "frase": "ExecutorService pool = Executors.newSingleThreadExecutor(); pool.___(() -> {});",
+    "solucion": "execute",
+    "intentos": 0
+  },
+  {
+    "id": "h4",
+    "frase": "Callable<Integer> tarea = () -> 42; Future<Integer> f = pool.___(tarea);",
+    "solucion": "submit",
+    "intentos": 0
+  },
+  {
+    "id": "h5",
+    "frase": "System.out.println(Thread.___().getName());",
+    "solucion": "currentThread",
+    "intentos": 0
+  },
+  {
+    "id": "h6",
+    "frase": "Thread.currentThread().set___(\"HiloPrincipal\");",
+    "solucion": "Name",
+    "intentos": 0
+  },
+  {
+    "id": "h7",
+    "frase": "ProcessBuilder pb = new ProcessBuilder(\"notepad.exe\"); Process p = pb.___();",
+    "solucion": "start",
+    "intentos": 0
+  },
+  {
+    "id": "h8",
+    "frase": "ServerSocket server = new ServerSocket(8080); Socket s = server.___();",
+    "solucion": "accept",
+    "intentos": 0
+  },
+  {
+    "id": "h9",
+    "frase": "BufferedWriter bw = new BufferedWriter(new FileWriter(\"salida.txt\")); bw.___(\"Hola\");",
+    "solucion": "write",
+    "intentos": 0
+  },
+  {
+    "id": "h10",
+    "frase": "BufferedReader br = new BufferedReader(new FileReader(\"entrada.txt\")); String linea = br.___();",
+    "solucion": "readLine",
+    "intentos": 0
+  },
+  {
+    "id": "h11",
+    "frase": "Thread.sleep(___); // pausa de un segundo",
+    "solucion": "1000",
+    "intentos": 0
+  },
+  {
+    "id": "h12",
+    "frase": "InetAddress ip = InetAddress.get___(\"localhost\");",
+    "solucion": "ByName",
+    "intentos": 0
+  },
+  {
+    "id": "h13",
+    "frase": "Files.create___(Paths.get(\"nuevaCarpeta\"));",
+    "solucion": "Directory",
+    "intentos": 0
+  },
+  {
+    "id": "h14",
+    "frase": "List<String> lineas = Files.___(Paths.get(\"datos.txt\"));",
+    "solucion": "readAllLines",
+    "intentos": 0
+  },
+  {
+    "id": "h15",
+    "frase": "Files.___(Paths.get(\"archivo.txt\"), \"contenido\".getBytes());",
+    "solucion": "write",
+    "intentos": 0
+  },
+  {
+    "id": "h16",
+    "frase": "Socket s = new Socket(); s.connect(new InetSocketAddress(\"localhost\", ___));",
+    "solucion": "8000",
+    "intentos": 0
+  },
+  {
+    "id": "h17",
+    "frase": "ScheduledExecutorService sch = Executors.newScheduledThreadPool(1); sch.schedule(() -> {}, 1, ___);",
+    "solucion": "SECONDS",
+    "intentos": 0
+  },
+  {
+    "id": "h18",
+    "frase": "ThreadGroup grupo = new ThreadGroup(\"grupo\"); Thread t = new Thread(grupo, () -> {}); t.___();",
+    "solucion": "start",
+    "intentos": 0
+  },
+  {
+    "id": "h19",
+    "frase": "ExecutorService es = Executors.newCachedThreadPool(); es.___();",
+    "solucion": "shutdown",
+    "intentos": 0
+  },
+  {
+    "id": "h20",
+    "frase": "Path archivo = Paths.get(\"archivo.txt\"); boolean existe = Files.___(archivo);",
+    "solucion": "exists",
+    "intentos": 0
+  }
+],
+      "desarrollos": [
+  {
+    "id": "d1",
+    "enunciado": "Crea un hilo que cuente del 1 al 10 y lo imprima con un segundo de espera entre números.",
+    "solucion": "publicclassContadorextendsThread{publicvoidrun(){for(inti=1;i<=10;i++){System.out.println(i);try{Thread.sleep(1000);}catch(Exceptione){}}}}newContador().start();",
+    "ayuda": "public class Contador extends Thread {\n  public void run() {\n    for (int i = 1; i <= 10; i++) {\n      System.out.println(i);\n      try { Thread.sleep(1000); } catch (Exception e) {}\n    }\n  }\n}\nnew Contador().start();"
+  },
+  {
+    "id": "d2",
+    "enunciado": "Implementa un proceso en Java que abra el bloc de notas (notepad) y espere a que se cierre.",
+    "solucion": "Processp=newProcessBuilder(\"notepad\").start();p.waitFor();System.out.println(\"Cerrado\");",
+    "ayuda": "Process p = new ProcessBuilder(\"notepad\").start();\np.waitFor();\nSystem.out.println(\"Cerrado\");"
+  },
+  {
+    "id": "d3",
+    "enunciado": "Crea 2 hilos con Runnable que impriman letras alternadas (A y B) cinco veces cada uno.",
+    "solucion": "Runnabler1=()->{for(inti=0;i<5;i++)System.out.println(\"A\");};Runnabler2=()->{for(inti=0;i<5;i++)System.out.println(\"B\");};newThread(r1).start();newThread(r2).start();",
+    "ayuda": "Runnable r1 = () -> {\n  for (int i = 0; i < 5; i++) System.out.println(\"A\");\n};\nRunnable r2 = () -> {\n  for (int i = 0; i < 5; i++) System.out.println(\"B\");\n};\nnew Thread(r1).start();\nnew Thread(r2).start();"
+  },
+  {
+    "id": "d4",
+    "enunciado": "Utiliza ExecutorService para lanzar 2 tareas que impriman 'Ejecutando tarea' con un número.",
+    "solucion": "ExecutorServicees=Executors.newFixedThreadPool(2);for(inti=1;i<=2;i++){intn=i;es.execute(()->System.out.println(\"Ejecutando tarea \"+n));}es.shutdown();",
+    "ayuda": "ExecutorService es = Executors.newFixedThreadPool(2);\nfor (int i = 1; i <= 2; i++) {\n  int n = i;\n  es.execute(() -> System.out.println(\"Ejecutando tarea \" + n));\n}\nes.shutdown();"
+  },
+  {
+    "id": "d5",
+    "enunciado": "Lanza un servidor en el puerto 9000 que imprima en consola cada conexión recibida (IP).",
+    "solucion": "ServerSockets=newServerSocket(9000);while(true){Sockets=s.accept();System.out.println(s.getInetAddress());}",
+    "ayuda": "ServerSocket s = new ServerSocket(9000);\nwhile (true) {\n  Socket c = s.accept();\n  System.out.println(c.getInetAddress());\n}"
+  }
+]
+    },
+    {
+      "id": 3,
+      "titulo": "Examen 3",
+      "teoria": [
+  {
+    "id": 1,
+    "pregunta": "¿Para qué sirve la clase Phaser en java.util.concurrent?",
+    "opciones": {
+      "A": "Para ejecutar tareas periódicas",
+      "B": "Para sincronizar fases entre varios hilos",
+      "C": "Para comunicarse mediante sockets",
+      "D": "Para realizar cálculos recursivos"
+    },
+    "correcta": "B",
+    "explicacion": "Phaser es un sincronizador que permite a un grupo de hilos esperar en varias fases antes de continuar."
+  },
+  {
+    "id": 2,
+    "pregunta": "¿Cómo se crea un SynchronousQueue?",
+    "opciones": {
+      "A": "new ArrayBlockingQueue<>(1)",
+      "B": "new LinkedBlockingQueue<>()",
+      "C": "new SynchronousQueue<>()",
+      "D": "new ConcurrentLinkedQueue<>()"
+    },
+    "correcta": "C",
+    "explicacion": "SynchronousQueue no tiene capacidad interna y requiere que productor y consumidor se sincronicen directamente."
+  },
+  {
+    "id": 3,
+    "pregunta": "¿Qué método encadena tareas en CompletableFuture?",
+    "opciones": {
+      "A": "thenRun()",
+      "B": "schedule()",
+      "C": "invokeAll()",
+      "D": "await()"
+    },
+    "correcta": "A",
+    "explicacion": "thenRun(), thenApply(), thenAccept() etc. permiten encadenar acciones cuando el futuro completa."
+  },
+  {
+    "id": 4,
+    "pregunta": "¿Qué puerto utiliza UDP en el ejercicio si no se especifica otro?",
+    "opciones": {
+      "A": "80",
+      "B": "8080",
+      "C": "9876",
+      "D": "1234"
+    },
+    "correcta": "C",
+    "explicacion": "En el ejercicio se suele usar el puerto 9876 para enviar datagramas UDP en localhost."
+  },
+  {
+    "id": 5,
+    "pregunta": "¿Qué modo se utiliza al abrir un RandomAccessFile para lectura y escritura?",
+    "opciones": {
+      "A": "r",
+      "B": "rw",
+      "C": "rws",
+      "D": "rwd"
+    },
+    "correcta": "B",
+    "explicacion": "\"rw\" abre el fichero para lectura y escritura de forma aleatoria."
+  },
+  {
+    "id": 6,
+    "pregunta": "¿Cuál es la función de invokeAll() en ExecutorService?",
+    "opciones": {
+      "A": "Enviar una única tarea",
+      "B": "Esperar tareas periódicas",
+      "C": "Ejecutar varias tareas y esperar a que todas terminen",
+      "D": "Interrumpir hilos"
+    },
+    "correcta": "C",
+    "explicacion": "invokeAll(Collection<Callable>) envía todas las tareas y retorna una lista de Futures cuando todas finalizan."
+  },
+  {
+    "id": 7,
+    "pregunta": "¿Para qué sirve ThreadLocal en Java?",
+    "opciones": {
+      "A": "Para bloquear recursos",
+      "B": "Para que cada hilo tenga su propia copia de una variable",
+      "C": "Para combinar resultados de hilos",
+      "D": "Para crear hilos demonio"
+    },
+    "correcta": "B",
+    "explicacion": "ThreadLocal permite que cada hilo almacene datos locales independientes de otros hilos."
+  },
+  {
+    "id": 8,
+    "pregunta": "¿Qué método en ReentrantLock crea una condición de espera?",
+    "opciones": {
+      "A": "newCondition()",
+      "B": "await()",
+      "C": "sleep()",
+      "D": "notifyAll()"
+    },
+    "correcta": "A",
+    "explicacion": "newCondition() devuelve un objeto Condition que se usa dentro de lock.lock()/unlock() para await() y signal()."
+  },
+  {
+    "id": 9,
+    "pregunta": "¿Cuál es la ventaja principal de usar ConcurrentHashMap sobre HashMap en entornos concurrentes?",
+    "opciones": {
+      "A": "Es más rápido en un solo hilo",
+      "B": "Permite accesos concurrentes sin bloquear todo el mapa",
+      "C": "Ocupa menos memoria",
+      "D": "Tiene métodos adicionales para E/S"
+    },
+    "correcta": "B",
+    "explicacion": "ConcurrentHashMap segmenta el bloqueo para permitir múltiples lecturas y escrituras concurrentes sin bloquear todo el mapa."
+  },
+  {
+    "id": 10,
+    "pregunta": "¿Qué parámetro se pasa a CountDownLatch con timeout para esperar máximo 3 segundos?",
+    "opciones": {
+      "A": "await(3, TimeUnit.MILLISECONDS)",
+      "B": "await(3, TimeUnit.SECONDS)",
+      "C": "await(3000)",
+      "D": "await(3, TimeUnit.MINUTES)"
+    },
+    "correcta": "B",
+    "explicacion": "await(3, TimeUnit.SECONDS) espera hasta 3 segundos antes de continuar, devolviendo false si hay timeout."
+  },
+  {
+    "id": 11,
+    "pregunta": "¿Qué método de Phaser se usa para indicar que un hilo ha terminado su fase?",
+    "opciones": {
+      "A": "arrive()",
+      "B": "awaitAdvance()",
+      "C": "arriveAndAwaitAdvance()",
+      "D": "finishPhase()"
+    },
+    "correcta": "C",
+    "explicacion": "arriveAndAwaitAdvance() indica llegada a la fase y espera a que todos los participantes lleguen."
+  },
+  {
+    "id": 12,
+    "pregunta": "¿Qué sucede si un productor llama put() en un SynchronousQueue y no hay consumidor?",
+    "opciones": {
+      "A": "El put() lanza IllegalStateException",
+      "B": "El put() devuelve false inmediatamente",
+      "C": "El hilo productor queda bloqueado hasta que haya consumidor",
+      "D": "El dato se almacena en un buffer interno"
+    },
+    "correcta": "C",
+    "explicacion": "SynchronousQueue no tiene capacidad, por lo que put() bloquea hasta que un consumidor llame take()."
+  },
+  {
+    "id": 13,
+    "pregunta": "¿Cuál es el método para completar un CompletableFuture cuando recibe el resultado de otra tarea?",
+    "opciones": {
+      "A": "complete()",
+      "B": "supplyAsync()",
+      "C": "thenRun()",
+      "D": "join()"
+    },
+    "correcta": "A",
+    "explicacion": "complete(valor) fuerza la finalización del CompletableFuture con el valor proporcionado."
+  },
+  {
+    "id": 14,
+    "pregunta": "¿Qué clase se utiliza para enviar y recibir paquetes UDP?",
+    "opciones": {
+      "A": "Socket",
+      "B": "DatagramSocket",
+      "C": "ServerSocket",
+      "D": "HttpURLConnection"
+    },
+    "correcta": "B",
+    "explicacion": "DatagramSocket junto con DatagramPacket se usa para comunicación UDP sin conexión."
+  },
+  {
+    "id": 15,
+    "pregunta": "¿Cómo se coloca el puntero de lectura/escritura en una posición arbitraria de RandomAccessFile?",
+    "opciones": {
+      "A": "seek(posición)",
+      "B": "moveTo(posición)",
+      "C": "setPosition(posición)",
+      "D": "goTo(posición)"
+    },
+    "correcta": "A",
+    "explicacion": "seek(long pos) mueve el puntero interno a la posición indicada en bytes."
+  },
+  {
+    "id": 16,
+    "pregunta": "¿Qué operación realiza Executors.invokeAll()?",
+    "opciones": {
+      "A": "Invoca un solo Callable",
+      "B": "Invoca varias tareas y espera a que todas finalicen",
+      "C": "Invoca tareas periódicas",
+      "D": "Cierra el pool de hilos"
+    },
+    "correcta": "B",
+    "explicacion": "invokeAll(Collection<Callable>) lanza todas las tareas y retorna sus Futures cuando todas terminan."
+  },
+  {
+    "id": 17,
+    "pregunta": "¿Qué método de ThreadLocal devuelve el valor asignado al hilo actual?",
+    "opciones": {
+      "A": "get()",
+      "B": "set()",
+      "C": "initialValue()",
+      "D": "current()"
+    },
+    "correcta": "A",
+    "explicacion": "get() obtiene la copia local del valor para el hilo que lo invoca."
+  },
+  {
+    "id": 18,
+    "pregunta": "¿Cuál es la función de un Condition asociado a un ReentrantLock?",
+    "opciones": {
+      "A": "Notificar a todos los hilos en espera",
+      "B": "Permitir que hilos esperen bajo bloqueo fino",
+      "C": "Bloquear automáticamente",
+      "D": "Crear un semáforo interno"
+    },
+    "correcta": "B",
+    "explicacion": "Condition.await()/signal() se usa para esperar o despertar hilos bajo un ReentrantLock."
+  },
+  {
+    "id": 19,
+    "pregunta": "¿Cómo incrementas nunca fallará en ConcurrentHashMap sin bloqueos manuales?",
+    "opciones": {
+      "A": "putIfAbsent() y get",
+      "B": "merge(clave, 1, Integer::sum)",
+      "C": "computeIfAbsent()",
+      "D": "replace()"
+    },
+    "correcta": "B",
+    "explicacion": "merge(clave, valor, BiFunction) permite actualizar de forma atómica el valor existente."
+  },
+  {
+    "id": 20,
+    "pregunta": "¿Qué devuelve el método await(timeout, unit) de CountDownLatch si expira antes de llegar a cero?",
+    "opciones": {
+      "A": "true",
+      "B": "false",
+      "C": "exception",
+      "D": "null"
+    },
+    "correcta": "B",
+    "explicacion": "await(timeout, unit) devuelve false si no se llega a cero antes de que expire el tiempo."
+  }
+],
+      "huecos": [
+  {
+    "id": "h1",
+    "frase": "Thread t = new Thread(() -> System.out.println(\"Inicio\")); t.___();",
+    "solucion": "start",
+    "intentos": 0
+  },
+  {
+    "id": "h2",
+    "frase": "Runnable tarea = () -> System.out.println(\"Hola\"); new Thread(tarea).___();",
+    "solucion": "start",
+    "intentos": 0
+  },
+  {
+    "id": "h3",
+    "frase": "ExecutorService pool = Executors.___(4);",
+    "solucion": "newFixedThreadPool",
+    "intentos": 0
+  },
+  {
+    "id": "h4",
+    "frase": "Future<Integer> futuro = executor.submit(() -> 2 + 2); int resultado = futuro.___();",
+    "solucion": "get",
+    "intentos": 0
+  },
+  {
+    "id": "h5",
+    "frase": "Thread.sleep(___); // pausa de 500 ms",
+    "solucion": "500",
+    "intentos": 0
+  },
+  {
+    "id": "h6",
+    "frase": "synchronized(___) { contador++; }",
+    "solucion": "this",
+    "intentos": 0
+  },
+  {
+    "id": "h7",
+    "frase": "Semaphore sem = new Semaphore(___); // solo 1 hilo a la vez",
+    "solucion": "1",
+    "intentos": 0
+  },
+  {
+    "id": "h8",
+    "frase": "CountDownLatch latch = new CountDownLatch(___); // 2 hilos",
+    "solucion": "2",
+    "intentos": 0
+  },
+  {
+    "id": "h9",
+    "frase": "monitor.___(); // notifica un hilo esperando",
+    "solucion": "notify",
+    "intentos": 0
+  },
+  {
+    "id": "h10",
+    "frase": "monitor.___(); // espera hasta que lo notifiquen",
+    "solucion": "wait",
+    "intentos": 0
+  },
+  {
+    "id": "h11",
+    "frase": "AtomicInteger ai = new AtomicInteger(___);",
+    "solucion": "0",
+    "intentos": 0
+  },
+  {
+    "id": "h12",
+    "frase": "ai.___AndGet(); // incrementa atómicamente",
+    "solucion": "increment",
+    "intentos": 0
+  },
+  {
+    "id": "h13",
+    "frase": "ProcessBuilder pb = new ProcessBuilder(\"___\");",
+    "solucion": "notepad.exe",
+    "intentos": 0
+  },
+  {
+    "id": "h14",
+    "frase": "DatagramSocket ds = new DatagramSocket(___);",
+    "solucion": "9876",
+    "intentos": 0
+  },
+  {
+    "id": "h15",
+    "frase": "DatagramPacket packet = new DatagramPacket(datos, datos.length, InetAddress.getByName(\"localhost\"), ___);",
+    "solucion": "9876",
+    "intentos": 0
+  },
+  {
+    "id": "h16",
+    "frase": "PipedOutputStream pos = new PipedOutputStream(pis);",
+    "solucion": "pis",
+    "intentos": 0
+  },
+  {
+    "id": "h17",
+    "frase": "Exchanger<String> exch = new Exchanger<>(); String m = exch.___(\"Hola\");",
+    "solucion": "exchange",
+    "intentos": 0
+  },
+  {
+    "id": "h18",
+    "frase": "BlockingQueue<String> queue = new ArrayBlockingQueue<>(___); // tamaño 5",
+    "solucion": "5",
+    "intentos": 0
+  },
+  {
+    "id": "h19",
+    "frase": "CyclicBarrier barrier = new CyclicBarrier(___, () -> System.out.println(\"Listos\"));",
+    "solucion": "3",
+    "intentos": 0
+  },
+  {
+    "id": "h20",
+    "frase": "RandomAccessFile raf = new RandomAccessFile(\"datos.bin\", \"___\");",
+    "solucion": "rw",
+    "intentos": 0
+  }
+],
+      "desarrollos": [
+  {
+    "id": "d1",
+    "enunciado": "Crea un hilo que imprima \"Cuenta atrás: 5\" a \"Cuenta atrás: 1\" con 1 segundo de pausa entre cada número.",
+    "solucion": "Thread t = new Thread(() -> {for(int i=5;i>=1;i--){System.out.println(\"Cuenta atrás: \"+i);try{Thread.sleep(1000);}catch(Exception e){}}});t.start();",
+    "ayuda": "Thread t = new Thread(() -> {\n  for (int i = 5; i >= 1; i--) {\n    System.out.println(\"Cuenta atrás: \" + i);\n    try { Thread.sleep(1000); } catch (InterruptedException e) {}\n  }\n});\nt.start();"
+  },
+  {
+    "id": "d2",
+    "enunciado": "Implementa una tarea con Runnable que escriba en un fichero \"log.txt\" la línea \"Inicio Runnable\" y luego \"Fin Runnable\".",
+    "solucion": "Runnable r = () -> {try(FileWriter fw = new FileWriter(\"log.txt\", true)) {fw.write(\"Inicio Runnable\\n\");fw.write(\"Fin Runnable\\n\");} catch(IOException e){}};new Thread(r).start();",
+    "ayuda": "Runnable r = () -> {\n  try (FileWriter fw = new FileWriter(\"log.txt\", true)) {\n    fw.write(\"Inicio Runnable\\n\");\n    fw.write(\"Fin Runnable\\n\");\n  } catch (IOException e) {\n    e.printStackTrace();\n  }\n};\nnew Thread(r).start();"
+  },
+  {
+    "id": "d3",
+    "enunciado": "Usa ExecutorService para calcular los factoriales de 4, 6 y 8 en paralelo, mostrando cada resultado.",
+    "solucion": "ExecutorService pool = Executors.newFixedThreadPool(3);Callable<Long> f4 = () -> factorial(4);Callable<Long> f6 = () -> factorial(6);Callable<Long> f8 = () -> factorial(8);try{System.out.println(\"4! = \"+pool.submit(f4).get());System.out.println(\"6! = \"+pool.submit(f6).get());System.out.println(\"8! = \"+pool.submit(f8).get());}catch(Exception e){}pool.shutdown();long factorial(int n){return n<=1?1:n*factorial(n-1);}",
+    "ayuda": "ExecutorService pool = Executors.newFixedThreadPool(3);\nCallable<Long> f4 = () -> factorial(4);\nCallable<Long> f6 = () -> factorial(6);\nCallable<Long> f8 = () -> factorial(8);\ntry {\n  System.out.println(\"4! = \" + pool.submit(f4).get());\n  System.out.println(\"6! = \" + pool.submit(f6).get());\n  System.out.println(\"8! = \" + pool.submit(f8).get());\n} catch (Exception e) {\n  e.printStackTrace();\n}\npool.shutdown();\n\nlong factorial(int n) {\n  return (n <= 1) ? 1 : n * factorial(n - 1);\n}"
+  },
+  {
+    "id": "d4",
+    "enunciado": "Lanza un proceso externo que abra el navegador por defecto en \"https://aprendejava.com\" y espera a que finalice.",
+    "solucion": "ProcessBuilder pb = new ProcessBuilder(\"cmd\",\"/c\",\"start\",\"https://aprendejava.com\");Process p = pb.start();p.waitFor();",
+    "ayuda": "ProcessBuilder pb = new ProcessBuilder(\"cmd\", \"/c\", \"start\", \"https://aprendejava.com\");\nProcess p = pb.start();\ntry {\n  p.waitFor();\n} catch (InterruptedException e) {\n  e.printStackTrace();\n}"
+  },
+  {
+    "id": "d5",
+    "enunciado": "Crea un cliente UDP que envíe el mensaje \"PingUDP\" al puerto 9876 de localhost.",
+    "solucion": "DatagramSocket s = new DatagramSocket();byte[] datos = \"PingUDP\".getBytes();DatagramPacket p = new DatagramPacket(datos,datos.length,InetAddress.getByName(\"localhost\"),9876);s.send(p);s.close();",
+    "ayuda": "try (DatagramSocket s = new DatagramSocket()) {\n  byte[] datos = \"PingUDP\".getBytes();\n  DatagramPacket p = new DatagramPacket(datos, datos.length,\n      InetAddress.getByName(\"localhost\"), 9876);\n  s.send(p);\n} catch (IOException e) {\n  e.printStackTrace();\n}"
+  },
+  {
+    "id": "d6",
+    "enunciado": "Usa ForkJoinPool para sumar recursivamente los elementos de un array [2,4,6,8,10], imprimiendo la suma total.",
+    "solucion": "int[] arr = {2,4,6,8,10};class SumaTask extends RecursiveTask<Integer>{int[] a;int low,high;SumaTask(int[] a,int low,int high){this.a=a;this.low=low;this.high=high;}protected Integer compute(){if(high-low<=1)return a[low];int mid=(low+high)/2;SumaTask t1=new SumaTask(a,low,mid);SumaTask t2=new SumaTask(a,mid,high);t1.fork();int r2=t2.compute();int r1=t1.join();return r1+r2;} }int total = ForkJoinPool.commonPool().invoke(new SumaTask(arr,0,arr.length));System.out.println(\"Suma total: \"+total);",
+    "ayuda": "int[] arr = {2, 4, 6, 8, 10};\n\nclass SumaTask extends RecursiveTask<Integer> {\n  int[] a;\n  int low, high;\n  SumaTask(int[] a, int low, int high) {\n    this.a = a;\n    this.low = low;\n    this.high = high;\n  }\n  @Override\n  protected Integer compute() {\n    if (high - low <= 1) {\n      return a[low];\n    }\n    int mid = (low + high) / 2;\n    SumaTask t1 = new SumaTask(a, low, mid);\n    SumaTask t2 = new SumaTask(a, mid, high);\n    t1.fork();\n    int r2 = t2.compute();\n    int r1 = t1.join();\n    return r1 + r2;\n  }\n}\n\nint total = ForkJoinPool.commonPool().invoke(new SumaTask(arr, 0, arr.length));\nSystem.out.println(\"Suma total: \" + total);"
+  },
+  {
+    "id": "d7",
+    "enunciado": "Implementa un ConcurrentHashMap<String,Integer> y lanza 2 hilos que incrementen 1000 veces la clave \"X\" y luego muestra el valor final.",
+    "solucion": "ConcurrentHashMap<String,Integer> map = new ConcurrentHashMap<>();map.put(\"X\",0);Runnable r = ()->{for(int i=0;i<1000;i++)map.merge(\"X\",1,Integer::sum);};Thread t1=new Thread(r), t2=new Thread(r);t1.start();t2.start();t1.join();t2.join();System.out.println(\"Valor final X: \"+map.get(\"X\"));",
+    "ayuda": "ConcurrentHashMap<String,Integer> map = new ConcurrentHashMap<>();\nmap.put(\"X\", 0);\n\nRunnable r = () -> {\n  for (int i = 0; i < 1000; i++) {\n    map.merge(\"X\", 1, Integer::sum);\n  }\n};\n\nThread t1 = new Thread(r);\nThread t2 = new Thread(r);\nt1.start();\nt2.start();\ntry {\n  t1.join();\n  t2.join();\n} catch (InterruptedException e) {\n  e.printStackTrace();\n}\n\nSystem.out.println(\"Valor final X: \" + map.get(\"X\"));"
+  }
+]
+    },
+    {
+      "id": 4,
+      "titulo": "Examen 4",
+      "teoria": [
+  {
+    "id": 1,
+    "pregunta": "¿Cuál es la diferencia principal entre los métodos start() y run() de la clase Thread?",
+    "opciones": {
+      "A": "start() crea un nuevo hilo en el SO y luego invoca run(), mientras que run() se ejecuta en el hilo actual sin crear uno nuevo.",
+      "B": "start() bloquea el hilo actual, run() no.",
+      "C": "run() crea un nuevo hilo en el SO, start() no.",
+      "D": "run() ejecuta código en paralelo, start() no."
+    },
+    "correcta": "A",
+    "explicacion": "start() arranca un nuevo hilo en el sistema operativo y posteriormente invoca run() en ese hilo. Si llamamos directamente a run(), se ejecuta de forma secuencial en el hilo que lo invocó, sin concurrencia."
+  },
+  {
+    "id": 2,
+    "pregunta": "¿Para qué sirve el método join() en la programación con hilos?",
+    "opciones": {
+      "A": "Para interrumpir un hilo en ejecución.",
+      "B": "Para que el hilo que lo invoca espere a que otro hilo termine su ejecución.",
+      "C": "Para arrancar un nuevo hilo.",
+      "D": "Para pausar la ejecución del hilo actual un tiempo fijo."
+    },
+    "correcta": "B",
+    "explicacion": "join() bloquea el hilo que lo llama hasta que el hilo sobre el que se invoca ha finalizado su ejecución. Esto permite asegurar que ciertas tareas se completen antes de continuar en el hilo padre."
+  },
+  {
+    "id": 3,
+    "pregunta": "¿Qué condición describe la situación de 'race condition' en hilos?",
+    "opciones": {
+      "A": "Cuando un hilo se queda en espera de un recurso indefinidamente.",
+      "B": "Cuando dos o más hilos acceden y modifican simultáneamente un recurso compartido sin sincronización adecuada, produciendo resultados impredecibles.",
+      "C": "Cuando un hilo interrumpe a otro hilo sin avisar.",
+      "D": "Cuando un hilo intenta ejecutar run() en lugar de start()."
+    },
+    "correcta": "B",
+    "explicacion": "La 'race condition' ocurre cuando varios hilos acceden y modifican recursos compartidos sin mecanismos de sincronización como synchronized o Locks, provocando resultados inconsistentes."
+  },
+  {
+    "id": 4,
+    "pregunta": "¿Cuál es el propósito de la palabra clave synchronized en Java?",
+    "opciones": {
+      "A": "Detener la ejecución de un hilo.",
+      "B": "Marcar un bloque de código como atómico para que solo un hilo a la vez pueda ejecutarlo.",
+      "C": "Crear un nuevo hilo.",
+      "D": "Terminar todos los hilos existentes."
+    },
+    "correcta": "B",
+    "explicacion": "synchronized en Java garantiza que únicamente un hilo a la vez pueda ejecutar un bloque de código o método sincronizado sobre un mismo objeto o monitor, evitando condiciones de carrera."
+  },
+  {
+    "id": 5,
+    "pregunta": "¿Qué es un hilo demonio (daemon) y cómo se crea?",
+    "opciones": {
+      "A": "Es un hilo de baja prioridad creado con setDaemon(true) y que finaliza automáticamente cuando solo quedan demonios vivos.",
+      "B": "Es un hilo que se ejecuta antes que los demás y se crea con startDaemon().",
+      "C": "Es un hilo que nunca termina y se crea sin importar ningún método especial.",
+      "D": "Es un hilo que se ejecuta solo en segundo plano de forma síncrona."
+    },
+    "correcta": "A",
+    "explicacion": "Un hilo daemon es un hilo de fondo que no impide la finalización del programa: cuando todos los hilos no-daemon han terminado, la JVM finaliza y mata los demonios. Se crea llamando thread.setDaemon(true) antes de start()."
+  },
+  {
+    "id": 6,
+    "pregunta": "¿Cuál es la ventaja principal de usar ExecutorService en lugar de crear manualmente objetos Thread?",
+    "opciones": {
+      "A": "ExecutorService permite reutilizar un pool de hilos, gestionar colas de tareas y controlar su cierre ordenado.",
+      "B": "ExecutorService simplifica la lectura de archivos.",
+      "C": "ExecutorService solo funciona con Runnable, no con Callable.",
+      "D": "No hay ventaja, es exactamente igual a usar Thread."
+    },
+    "correcta": "A",
+    "explicacion": "ExecutorService encapsula la gestión de un conjunto de hilos (pool), permitiendo enviar tareas sin instanciar nuevos Thread constantemente, gestionando la concurrencia y el shutdown de forma ordenada y eficiente."
+  },
+  {
+    "id": 7,
+    "pregunta": "¿Para qué sirve la interfaz Callable en Java y cómo difiere de Runnable?",
+    "opciones": {
+      "A": "Callable permite devolver un valor y lanzar excepciones, Runnable no devuelve valor y no puede lanzar checked exceptions.",
+      "B": "Callable es solo para hilos demonio, Runnable no.",
+      "C": "Callable no se ejecuta en hilos, Runnable sí.",
+      "D": "Callable y Runnable son exactamente iguales."
+    },
+    "correcta": "A",
+    "explicacion": "Callable<V> permite retornar un resultado de tipo V y lanzar excepciones comprobadas. Runnable no devuelve valor ni lanza excepciones comprobadas; se ejecuta sin retorno."
+  },
+  {
+    "id": 8,
+    "pregunta": "¿Qué es un Future en Java y cómo se obtiene uno?",
+    "opciones": {
+      "A": "Future representa el resultado de una operación asincrónica; se obtiene al enviar un Callable o Runnable a un ExecutorService con submit().",
+      "B": "Future es una clase para acceder a archivos.",
+      "C": "Future solo sirve para hilos demonio.",
+      "D": "Future permite detener hilos en ejecución."
+    },
+    "correcta": "A",
+    "explicacion": "Future<V> representa un valor pendiente que se calcula en un hilo en segundo plano. Se obtiene al invocar executor.submit(callable) o executor.submit(runnable), y se accede al resultado con future.get()."
+  },
+  {
+    "id": 9,
+    "pregunta": "¿Qué excepción lanza Thread.sleep() si el hilo es interrumpido durante la pausa?",
+    "opciones": {
+      "A": "IOException",
+      "B": "InterruptedException",
+      "C": "TimeoutException",
+      "D": "IllegalThreadStateException"
+    },
+    "correcta": "B",
+    "explicacion": "Cuando un hilo está en estado TIMED_WAITING por sleep() y es interrumpido, se lanza InterruptedException, indicando que el hilo fue interrumpido antes de completar la pausa."
+  },
+  {
+    "id": 10,
+    "pregunta": "¿Cuál es la función de la clase CountDownLatch en java.util.concurrent?",
+    "opciones": {
+      "A": "Permitir que un hilo espere hasta que un contador alcance cero, decrementedo por otros hilos con countDown().",
+      "B": "Crear un pool de hilos fijo.",
+      "C": "Gestionar conexiones UDP.",
+      "D": "Sincronizar acceso a un recurso con semáforos."
+    },
+    "correcta": "A",
+    "explicacion": "CountDownLatch se inicializa con un contador y permite que uno o varios hilos llamen await() para bloquearse hasta que otros hilos llamen countDown() el número de veces necesario, haciendo que el contador llegue a cero."
+  },
+  {
+    "id": 11,
+    "pregunta": "¿Para qué se usa Semaphore en programación concurrente?",
+    "opciones": {
+      "A": "Para limitar el número de hilos que pueden acceder simultáneamente a un recurso compartido.",
+      "B": "Para gestionar archivos de texto.",
+      "C": "Para detener todos los hilos.",
+      "D": "Para intercambiar objetos entre hilos."
+    },
+    "correcta": "A",
+    "explicacion": "Semaphore mantiene un conjunto de permisos. Un hilo debe adquirir un permiso (acquire()) antes de ejecutar la sección crítica y liberarlo (release()) cuando termina. De esta forma se controla cuántos hilos entran simultáneamente."
+  },
+  {
+    "id": 12,
+    "pregunta": "¿Cómo funciona un Exchanger en java.util.concurrent y cuándo se utiliza?",
+    "opciones": {
+      "A": "Exchanger permite que dos hilos intercambien datos de manera punto a punto. Se utiliza cuando un hilo produce un dato que el otro consume de inmediato.",
+      "B": "Exchanger sincroniza más de dos hilos en fases.",
+      "C": "Exchanger crea un pool de hilos.",
+      "D": "Exchanger bloquea un hilo hasta que otro lo notifique."
+    },
+    "correcta": "A",
+    "explicacion": "Exchanger<V> es un punto de encuentro para exactamente dos hilos, que llaman exchange(obj) y se bloquean hasta que ambos llaman exchange, intercambiando sus objetos."
+  },
+  {
+    "id": 13,
+    "pregunta": "¿Qué hace la clase BlockingQueue y para qué sirve en el patrón productor/consumidor?",
+    "opciones": {
+      "A": "BlockingQueue es una cola con operaciones que se bloquean cuando está vacía (take) o llena (put), ideal para implementar patrones productor/consumidor sin bloqueo explícito.",
+      "B": "BlockingQueue sirve para gestionar conexiones TCP.",
+      "C": "BlockingQueue ejecuta tareas en un pool de hilos.",
+      "D": "BlockingQueue sincroniza hilos por fases."
+    },
+    "correcta": "A",
+    "explicacion": "BlockingQueue<E> bloquea automáticamente al productor si la cola está llena y bloquea al consumidor si está vacía. Es útil para desacoplar la producción de datos de su consumo en hilos distintos."
+  },
+  {
+    "id": 14,
+    "pregunta": "¿Qué es un ThreadPoolExecutor y cómo se configura su tamaño máximo de hilos?",
+    "opciones": {
+      "A": "ThreadPoolExecutor es una implementación de ExecutorService donde se especifican corePoolSize, maximumPoolSize, keepAliveTime, y una BlockingQueue. El tamaño máximo se pasa como argumento maximumPoolSize.",
+      "B": "ThreadPoolExecutor es una clase para leer ficheros.",
+      "C": "ThreadPoolExecutor crea hilos demonio automáticamente.",
+      "D": "ThreadPoolExecutor no gestiona ningún pool de hilos."
+    },
+    "correcta": "A",
+    "explicacion": "ThreadPoolExecutor constructor acepta parámetros corePoolSize y maximumPoolSize. maximumPoolSize define el número máximo de hilos que el pool puede crear bajo alta demanda de tareas."
+  },
+  {
+    "id": 15,
+    "pregunta": "¿Cuál es la utilidad de la clase Phaser en comparación con CountDownLatch y CyclicBarrier?",
+    "opciones": {
+      "A": "Phaser permite sincronizar dinámicamente grupos de hilos en varias fases, mientras que CountDownLatch es unidireccional y CyclicBarrier rígido en número fijo de fases.",
+      "B": "Phaser no tiene utilidad, es igual a Semaphore.",
+      "C": "Phaser sirve para bloquear hilos indefinidamente.",
+      "D": "Phaser solo funciona con procesos, no hilos."
+    },
+    "correcta": "A",
+    "explicacion": "Phaser permite registrar y desregistrar participantes dinámicamente y avanzar por múltiples fases. CountDownLatch no se reutiliza tras llegar a cero y CyclicBarrier sincroniza solo un número fijo de hilos en cada fase."
+  },
+  {
+    "id": 16,
+    "pregunta": "¿Cómo se implementa comunicación básica entre procesos mediante sockets TCP en Java?",
+    "opciones": {
+      "A": "Se crea un ServerSocket en el servidor que hace accept() para recibir conexiones, y un Socket en el cliente que se conecta enviando datos con OutputStream y recibe con InputStream.",
+      "B": "Se usan DatagramSocket y DatagramPacket.",
+      "C": "Se crea un FileDescriptor compartido.",
+      "D": "Se usa System.in y System.out directamente."
+    },
+    "correcta": "A",
+    "explicacion": "Para TCP en Java: el servidor abre un ServerSocket en un puerto, espera conexiones con accept(). El cliente crea un Socket(host, puerto) y ambos usan InputStream/OutputStream para enviar y recibir texto o bytes."
+  },
+  {
+    "id": 17,
+    "pregunta": "¿Qué diferencia hay entre un socket bloqueante y uno no bloqueante (NIO)?",
+    "opciones": {
+      "A": "El socket bloqueante hace que la llamada I/O espere hasta completar la operación, mientras que el non–blocking regresa inmediatamente si no hay datos, usando selectores para multiplexar.",
+      "B": "El socket bloqueante no permite enviar datos.",
+      "C": "No hay diferencia, ambos se comportan igual.",
+      "D": "El socket bloqueante se usa solo para UDP."
+    },
+    "correcta": "A",
+    "explicacion": "En I/O tradicional (bloqueante), las operaciones read()/write() esperan hasta terminar. En NIO (canales no bloqueantes), read()/write() devuelven inmediatamente si no hay datos, y se usan Selectors para saber cuándo hay actividad."
+  },
+  {
+    "id": 18,
+    "pregunta": "¿Qué mecanismo utiliza Java para serializar y deserializar objetos?",
+    "opciones": {
+      "A": "ObjectOutputStream y ObjectInputStream, escribiendo un flujo de bytes con metadatos, gestionado por la JVM.",
+      "B": "DataOutputStream y DataInputStream únicamente.",
+      "C": "FileWriter y FileReader.",
+      "D": "No es posible serializar objetos en Java."
+    },
+    "correcta": "A",
+    "explicacion": "Java serializa objetos que implementan Serializable usando ObjectOutputStream.writeObject() para convertir el estado en bytes, y ObjectInputStream.readObject() para reconstruirlo."
+  },
+  {
+    "id": 19,
+    "pregunta": "¿Cómo se maneja el timeout al ponerse en espera de un Future?",
+    "opciones": {
+      "A": "Llamando future.get(timeout, TimeUnit) y capturando TimeoutException si excede el tiempo.",
+      "B": "Con future.cancelTimeout().",
+      "C": "No es posible especificar timeout en Future.",
+      "D": "Con Thread.sleep() antes de get()."
+    },
+    "correcta": "A",
+    "explicacion": "La sobrecarga get(long timeout, TimeUnit unit) permite especificar un tiempo máximo de espera. Si se supera, se lanza TimeoutException."
+  },
+  {
+    "id": 20,
+    "pregunta": "¿Qué diferencia hay entre ProcessBuilder y Runtime.exec() para ejecutar procesos externos?",
+    "opciones": {
+      "A": "ProcessBuilder ofrece API fluida para redirigir I/O y modificar variables de entorno, mientras que Runtime.exec() es más limitado y menos configurable.",
+      "B": "Runtime.exec() no existe en Java.",
+      "C": "ProcessBuilder solo funciona en Linux.",
+      "D": "Ambos se comportan exactamente igual."
+    },
+    "correcta": "A",
+    "explicacion": "ProcessBuilder permite configurar directorio de trabajo, redirigir streams, añadir variables de entorno, listo antes de start(). Runtime.exec() es una llamada rápida sin tanta personalización."
+  }
+],
+      "huecos": [
+  {
+    "id": "h1",
+    "frase": "Thread t = new Thread(() -> { /* trabajo */ }); t.___();  // Arranca ejecución en un nuevo hilo",
+    "solucion": "start",
+    "intentos": 0
+  },
+  {
+    "id": "h2",
+    "frase": "Runnable tarea = () -> System.out.println(\"Hola\"); Future<?> f = executor.___(tarea);",
+    "solucion": "submit",
+    "intentos": 0
+  },
+  {
+    "id": "h3",
+    "frase": "ExecutorService pool = Executors.new____ThreadPool();  // crea pool que ajusta dinámicamente el número de hilos",
+    "solucion": "Cached",
+    "intentos": 0
+  },
+  {
+    "id": "h4",
+    "frase": "ServerSocket server = new ServerSocket(5000, ___);  // define el tamaño de la cola de conexiones entrantes",
+    "solucion": "50",
+    "intentos": 0
+  },
+  {
+    "id": "h5",
+    "frase": "Socket socket = new Socket(); socket.___(new InetSocketAddress(\"localhost\", 5000), 2000);  // tiempo de conexión",
+    "solucion": "connect",
+    "intentos": 0
+  },
+  {
+    "id": "h6",
+    "frase": "socket.setSoTimeout(___);  // establece timeout de lectura en milisegundos",
+    "solucion": "3000",
+    "intentos": 0
+  },
+  {
+    "id": "h7",
+    "frase": "ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(\"obj.dat\")); oos.writeObject(obj); oos.___();",
+    "solucion": "flush",
+    "intentos": 0
+  },
+  {
+    "id": "h8",
+    "frase": "class MiClase implements Serializable { private static final long ___ = 1L; }",
+    "solucion": "serialVersionUID",
+    "intentos": 0
+  },
+  {
+    "id": "h9",
+    "frase": "synchronized(miObjeto) { miObjeto.___(); }  // despierta un hilo que espera sobre el mismo monitor",
+    "solucion": "notify",
+    "intentos": 0
+  },
+  {
+    "id": "h10",
+    "frase": "synchronized(miObjeto) { miObjeto.___(); }  // pone el hilo actual en espera hasta notify",
+    "solucion": "wait",
+    "intentos": 0
+  },
+  {
+    "id": "h11",
+    "frase": "ProcessBuilder pb = new ProcessBuilder(\"ping\", \"-n\", \"3\", \"localhost\"); pb.redirectErrorStream(true); Process p = pb.___();",
+    "solucion": "start",
+    "intentos": 0
+  },
+  {
+    "id": "h12",
+    "frase": "int exitCode = p.___();  // espera a que el proceso termine y captura el código de salida",
+    "solucion": "waitFor",
+    "intentos": 0
+  },
+  {
+    "id": "h13",
+    "frase": "BufferedReader br = new BufferedReader(new InputStreamReader(socket.___()));  // para leer texto desde el socket",
+    "solucion": "getInputStream",
+    "intentos": 0
+  },
+  {
+    "id": "h14",
+    "frase": "PrintWriter out = new PrintWriter(socket.getOutputStream(), ___);  // true para auto-flush",
+    "solucion": "true",
+    "intentos": 0
+  },
+  {
+    "id": "h15",
+    "frase": "volatile boolean flag = ___;  // asegura visibilidad inmediata entre hilos",
+    "solucion": "false",
+    "intentos": 0
+  },
+  {
+    "id": "h16",
+    "frase": "List<String> lista = Collections.___(new ArrayList<>());  // lista segura para múltiples hilos",
+    "solucion": "synchronizedList",
+    "intentos": 0
+  },
+  {
+    "id": "h17",
+    "frase": "Future<String> f = executor.submit(callable); if (!f.___(1, TimeUnit.SECONDS)) { f.cancel(true); }",
+    "solucion": "get",
+    "intentos": 0
+  },
+  {
+    "id": "h18",
+    "frase": "ServerSocket server = new ServerSocket(6000); server.setReuseAddress(___);  // habilita reutilización de la dirección",
+    "solucion": "true",
+    "intentos": 0
+  },
+  {
+    "id": "h19",
+    "frase": "byte[] buffer = new byte[1024]; int leidos = in.read(buffer);  // lectura bloqueante de hasta ___ bytes",
+    "solucion": "1024",
+    "intentos": 0
+  },
+  {
+    "id": "h20",
+    "frase": "ExecutorService es = Executors.newSingleThreadExecutor(new ThreadFactory() { public Thread newThread(Runnable r) { Thread t = new Thread(r); t.setDaemon(___); return t; }});",
+    "solucion": "true",
+    "intentos": 0
+  }
+],
+      "desarrollos": [
+  {
+    "id": "d1",
+    "enunciado": "Crea un hilo que imprima \"¡Hola PSP!\" y termine. Usa Thread.",
+    "solucion": "Thread hilo = new Thread(() -> System.out.println(\"¡Hola PSP!\")); hilo.start();",
+    "ayuda": "Thread hilo = new Thread(() -> {\n  System.out.println(\"¡Hola PSP!\");\n});\nhilo.start();"
+  },
+  {
+    "id": "d2",
+    "enunciado": "Implementa un Runnable que cuente de 1 a 5, imprimiendo cada número con 500 ms de pausa.",
+    "solucion": "Runnable r = () -> {\n  for (int i = 1; i <= 5; i++) {\n    System.out.println(i);\n    try { Thread.sleep(500); } catch (InterruptedException e) {}\n  }\n};\nnew Thread(r).start();",
+    "ayuda": "Runnable r = () -> {\n  for (int i = 1; i <= 5; i++) {\n    System.out.println(i);\n    try {\n      Thread.sleep(500);\n    } catch (InterruptedException e) {\n      e.printStackTrace();\n    }\n  }\n};\nnew Thread(r).start();"
+  },
+  {
+    "id": "d3",
+    "enunciado": "Usa synchronized para proteger un contador compartido incrementado por dos hilos que hacen 1000 incrementos cada uno. Imprime el valor final.",
+    "solucion": "class Contador { private int c = 0; public synchronized void inc() { c++; } public int get() { return c; }}\nContador cont = new Contador();\nRunnable r = () -> { for (int i = 0; i < 1000; i++) cont.inc(); };\nThread t1 = new Thread(r), t2 = new Thread(r);\nt1.start(); t2.start();\nt1.join(); t2.join();\nSystem.out.println(cont.get());",
+    "ayuda": "class Contador {\n  private int c = 0;\n  public synchronized void inc() { c++; }\n  public int get() { return c; }\n}\n\nContador cont = new Contador();\nRunnable r = () -> {\n  for (int i = 0; i < 1000; i++) {\n    cont.inc();\n  }\n};\nThread t1 = new Thread(r);\nThread t2 = new Thread(r);\nt1.start();\nt2.start();\nt1.join();\nt2.join();\nSystem.out.println(\"Valor final: \" + cont.get());"
+  },
+  {
+    "id": "d4",
+    "enunciado": "Crea un servidor socket que escuche en el puerto 7000 y responda \"Hola Cliente\" a cada conexión entrante.",
+    "solucion": "ServerSocket server = new ServerSocket(7000);\nSocket cliente = server.accept();\nPrintWriter out = new PrintWriter(cliente.getOutputStream(), true);\nout.println(\"Hola Cliente\");\ncliente.close();\nserver.close();",
+    "ayuda": "try (ServerSocket server = new ServerSocket(7000)) {\n  Socket cliente = server.accept();\n  try (PrintWriter out = new PrintWriter(cliente.getOutputStream(), true)) {\n    out.println(\"Hola Cliente\");\n  }\n} catch (IOException e) {\n  e.printStackTrace();\n}"
+  },
+  {
+    "id": "d5",
+    "enunciado": "Serializa un objeto simple (por ejemplo, String \"PSP\") en un archivo y luego léelo e imprímelo.",
+    "solucion": "try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(\"obj.dat\"))) {\n  oos.writeObject(\"PSP\");\n}\ntry (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(\"obj.dat\"))) {\n  String s = (String) ois.readObject();\n  System.out.println(s);\n}",
+    "ayuda": "try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(\"obj.dat\"))) {\n  oos.writeObject(\"PSP\");\n} catch (IOException e) {\n  e.printStackTrace();\n}\n\ntry (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(\"obj.dat\"))) {\n  String s = (String) ois.readObject();\n  System.out.println(\"Leído: \" + s);\n} catch (IOException | ClassNotFoundException e) {\n  e.printStackTrace();\n}"
+  }
+]
+    }
+  ]
+}

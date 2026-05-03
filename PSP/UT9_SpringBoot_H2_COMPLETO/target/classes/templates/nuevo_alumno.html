@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Alumno (BD)</title>
+</head>
+<body>
+    <h1 th:text="${alumno.id == null} ? 'Nuevo Alumno' : 'Editar Alumno'"></h1>
+    <form th:action="@{/alumnos/guardar}" th:object="${alumno}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <label>Nombre:</label>
+        <input type="text" th:field="*{nombre}" required>
+        <span style="color:red" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+        <br>
+        <label>Edad:</label>
+        <input type="number" th:field="*{edad}" required>
+        <span style="color:red" th:if="${#fields.hasErrors('edad')}" th:errors="*{edad}"></span>
+        <br>
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required>
+        <span style="color:red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        <br>
+        <button type="submit">Guardar</button>
+    </form>
+    <a href="/alumnos">Volver</a>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Directorio caché interno (fotos temporales de cámara) -->
+    <cache-path name="cache" path="." />
+    <!-- Directorio de ficheros externos de la app -->
+    <external-files-path name="external_files" path="Pictures/" />
+</paths>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Alumnos</title>
+</head>
+<body>
+<h1>Listado de alumnos</h1>
+<ul>
+    <li th:if="${alumnos == null || #lists.isEmpty(alumnos)}">No hay alumnos aún.</li>
+    <li th:each="a : ${alumnos}" th:text="${a}"></li>
+  </ul>
+
+  <p><a href="/nuevo-alumno">Nuevo alumno</a></p>
+
+  <h3>Eliminar alumno</h3>
+  <form action="/eliminar-alumno" method="post">
+      <input type="text" name="nombre" placeholder="Nombre a eliminar" />
+      <button type="submit">Eliminar</button>
+  </form>
+  <p><a href="/">Inicio</a></p>
+</body>
+</html>

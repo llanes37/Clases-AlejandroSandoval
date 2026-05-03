@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Listado de Alumnos</title></head>
+<body>
+<h1>Listado de Alumnos</h1>
+<a href="/alumnos/nuevo">➕ Nuevo Alumno</a>
+<table border="1">
+    <tr><th>Nombre</th><th>Edad</th><th>Email</th><th>Acciones</th></tr>
+    <tr th:each="alumno : ${alumnos}">
+        <td th:text="${alumno.nombre}"></td>
+        <td th:text="${alumno.edad}"></td>
+        <td th:text="${alumno.email}"></td>
+        <td>
+            <a th:href="@{'/alumnos/editar/' + ${alumno.id}}">Editar</a> |
+            <a th:href="@{'/alumnos/eliminar/' + ${alumno.id}}">Eliminar</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

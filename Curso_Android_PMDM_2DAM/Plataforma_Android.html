@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curso Android PMDM | Plataforma Interactiva</title>
+  <meta name="description" content="Plataforma interactiva para el curso Android PMDM con teoria, codigo Kotlin, comandos y simulador visual.">
+  <meta name="theme-color" content="#101820">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-kotlin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg: #101820;
+      --panel: #17212b;
+      --panel-2: #1f2c38;
+      --panel-3: #243444;
+      --line: rgba(255,255,255,0.12);
+      --text: #dbe7ef;
+      --muted: #8ea4b5;
+      --soft: #b8cad6;
+      --white: #ffffff;
+      --green: #44d07b;
+      --blue: #46a8ff;
+      --orange: #ffb057;
+      --red: #ff6b6b;
+      --purple: #a78bfa;
+      --sidebar-width: 282px;
+      --phone-width: 320px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: #0d141b; }
+    ::-webkit-scrollbar-thumb { background: #3a4a57; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #526675; }
+
+    .topbar {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #14202a;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+      position: relative;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 250px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #05110b;
+      background: linear-gradient(135deg, var(--green), #85e89d);
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+    .brand strong { display: block; color: var(--white); font-size: 0.94rem; }
+    .brand span { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 2px; }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--text);
+      background: rgba(255,255,255,0.055);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+    .btn.primary { color: #03130a; background: var(--green); border-color: transparent; }
+    .btn.blue { color: #05111d; background: var(--blue); border-color: transparent; }
+    .btn.warm { color: #1b0f04; background: var(--orange); border-color: transparent; }
+    .btn.danger { color: #250809; background: var(--red); border-color: transparent; }
+    .btn.ghost.is-active { background: rgba(70,168,255,0.18); border-color: rgba(70,168,255,0.5); color: #d8edff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .app {
+      height: calc(100vh - 58px);
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr var(--phone-width);
+      min-height: 0;
+      transition: grid-template-columns 0.2s ease;
+    }
+    body.sidebar-collapsed { --sidebar-width: 66px; }
+    .sidebar {
+      min-width: 0;
+      border-right: 1px solid var(--line);
+      background: #121c25;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.2s ease;
+    }
+    .sidebar-head {
+      padding: 10px 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sidebar-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sidebar-title {
+      min-width: 0;
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .sidebar-toggle {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      background: rgba(255,255,255,0.055);
+      font-weight: 900;
+    }
+    .sidebar-toggle:hover { background: rgba(255,255,255,0.1); }
+    .search {
+      width: 100%;
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      outline: none;
+      color: var(--text);
+      background: rgba(255,255,255,0.055);
+      padding: 8px 10px;
+    }
+    .progress {
+      margin-top: 12px;
+      display: grid;
+      gap: 7px;
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .progress-track {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+    }
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      transition: width 0.25s ease;
+    }
+    .lesson-list {
+      list-style: none;
+      padding: 8px;
+      margin: 0;
+      overflow: auto;
+      min-height: 0;
+    }
+    .section-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 8px 6px;
+      color: #7fcda1;
+      background: transparent;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 900;
+      text-align: left;
+    }
+    .section-toggle:hover { background: rgba(255,255,255,0.045); }
+    .section-chevron {
+      color: var(--muted);
+      font-size: 0.8rem;
+      transition: transform 0.16s ease;
+    }
+    .section-toggle.is-collapsed .section-chevron { transform: rotate(-90deg); }
+    .lesson-btn {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 9px;
+      align-items: center;
+      text-align: left;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--soft);
+      background: transparent;
+      padding: 9px 8px;
+    }
+    .lesson-btn:hover { background: rgba(255,255,255,0.055); }
+    .lesson-btn.is-active {
+      background: rgba(68,208,123,0.13);
+      border-color: rgba(68,208,123,0.33);
+      color: var(--white);
+    }
+    .lesson-num {
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.08);
+      color: #bff4cf;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+    .lesson-title { min-width: 0; }
+    .lesson-title strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.82rem;
+    }
+    .lesson-title span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+    .done-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.07);
+    }
+    .done-dot.is-done { border-color: transparent; background: var(--green); }
+
+    body.sidebar-collapsed .sidebar-head {
+      padding: 10px 8px;
+    }
+    body.sidebar-collapsed .sidebar-tools {
+      justify-content: center;
+      margin-bottom: 0;
+    }
+    body.sidebar-collapsed .sidebar-title,
+    body.sidebar-collapsed .search,
+    body.sidebar-collapsed .progress,
+    body.sidebar-collapsed .section-text,
+    body.sidebar-collapsed .section-chevron,
+    body.sidebar-collapsed .lesson-title,
+    body.sidebar-collapsed .done-dot {
+      display: none;
+    }
+    body.sidebar-collapsed .lesson-list { padding: 8px 6px; }
+    body.sidebar-collapsed .section-toggle {
+      height: 10px;
+      padding: 8px 0 4px;
+      pointer-events: none;
+    }
+    body.sidebar-collapsed .section-toggle::before {
+      content: "";
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+    body.sidebar-collapsed .lesson-btn {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      padding: 8px 4px;
+    }
+    body.sidebar-collapsed .lesson-num {
+      width: 38px;
+    }
+
+    .workspace {
+      min-width: 0;
+      min-height: 0;
+      display: block;
+      background: #0f171f;
+    }
+    .upper {
+      height: 100%;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(260px, var(--code-panel-width, 50%)) 8px minmax(280px, 1fr);
+    }
+    .upper.mode-code,
+    .upper.mode-theory {
+      grid-template-columns: 1fr;
+    }
+    .panel {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+    }
+    .panel:last-child { border-right: 0; }
+    .splitter {
+      min-width: 8px;
+      cursor: col-resize;
+      background: #0f171f;
+      border-left: 1px solid rgba(255,255,255,0.07);
+      border-right: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+    }
+    .splitter::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 2px;
+      height: 54px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      transition: background 0.18s ease, height 0.18s ease;
+    }
+    .splitter:hover::after,
+    body.resizing-panels .splitter::after {
+      height: 86px;
+      background: var(--blue);
+    }
+    body.resizing-panels {
+      cursor: col-resize;
+      user-select: none;
+    }
+    .panel-header {
+      min-height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--line);
+      background: #192633;
+    }
+    .panel-title {
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+    }
+    .panel-title strong { color: var(--white); font-size: 0.82rem; }
+    .panel-title span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .panel-body {
+      min-height: 0;
+      overflow: auto;
+      flex: 1;
+    }
+    pre {
+      margin: 0;
+      min-height: 100%;
+      background: #101820 !important;
+    }
+    code[class*="language-"] {
+      font-family: "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .markdown {
+      padding: 18px 22px 42px;
+      line-height: 1.68;
+      color: var(--text);
+    }
+    .markdown h1, .markdown h2, .markdown h3 { color: var(--white); line-height: 1.2; margin: 1.25em 0 0.55em; }
+    .markdown h1 { font-size: 1.55rem; margin-top: 0; }
+    .markdown h2 { font-size: 1.2rem; }
+    .markdown h3 { font-size: 1rem; }
+    .markdown p, .markdown li { color: #c8d7e1; }
+    .markdown a { color: #7bc2ff; }
+    .markdown table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
+    .markdown th, .markdown td { border: 1px solid var(--line); padding: 7px 9px; }
+    .markdown blockquote {
+      margin: 14px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--green);
+      background: rgba(68,208,123,0.08);
+    }
+    .markdown code {
+      font-family: "Fira Code", ui-monospace, Consolas, monospace;
+      color: #dcfce7;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+    .markdown pre code {
+      display: block;
+      padding: 14px;
+      overflow: auto;
+      background: #0d141b;
+    }
+    .status-note {
+      margin-top: 12px;
+      border: 1px solid rgba(70,168,255,0.3);
+      background: rgba(70,168,255,0.08);
+      color: #d9efff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    body.class-mode .topbar {
+      min-height: 48px;
+      height: 48px;
+    }
+    body.class-mode .brand span,
+    body.class-mode .sidebar,
+    body.class-mode .panel-actions {
+      display: none;
+    }
+    body.class-mode .app {
+      height: calc(100vh - 48px);
+      grid-template-columns: 1fr var(--phone-width);
+    }
+    body.class-mode .panel-header {
+      min-height: 38px;
+    }
+    body.class-mode code[class*="language-"] {
+      font-size: 0.9rem;
+      line-height: 1.72;
+    }
+    body.class-mode .markdown {
+      font-size: 1.02rem;
+      line-height: 1.78;
+      padding: 22px 28px 48px;
+    }
+    body.class-mode .phone {
+      transform: scale(1.03);
+      transform-origin: center;
+    }
+
+    .simulator {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--line);
+      background: #111a22;
+    }
+    .sim-head {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+    }
+    .sim-head strong { color: var(--white); font-size: 0.9rem; }
+    .state-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .state-tabs .btn {
+      min-height: 31px;
+      padding: 6px 5px;
+      font-size: 0.72rem;
+    }
+    .phone-wrap {
+      min-height: 0;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 16px 10px;
+      overflow: auto;
+    }
+    .phone {
+      width: min(292px, calc(100vw - 36px));
+      min-height: 590px;
+      border: 10px solid #06090d;
+      border-radius: 32px;
+      overflow: hidden;
+      background: #f8fafc;
+      color: #111827;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.38);
+      position: relative;
+    }
+    .phone::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 7px;
+      width: 86px;
+      height: 21px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #05070a;
+      z-index: 5;
+    }
+    .android-status {
+      height: 34px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      padding: 0 15px 6px;
+      color: #25313d;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: #f8fafc;
+    }
+    .android-app {
+      min-height: 536px;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+    }
+    .android-top {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      color: #062414;
+      background: #b9f6ca;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .android-top .icon {
+      width: 33px;
+      height: 33px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.65);
+      font-weight: 900;
+    }
+    .android-top h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    .android-top p {
+      margin: 2px 0 0;
+      font-size: 0.68rem;
+      color: rgba(6,36,20,0.7);
+      font-weight: 700;
+    }
+    .android-content {
+      flex: 1;
+      padding: 14px;
+      display: grid;
+      align-content: start;
+      gap: 10px;
+    }
+    .android-card {
+      border: 1px solid rgba(15,23,42,0.12);
+      border-radius: 8px;
+      padding: 11px;
+      background: #ffffff;
+      box-shadow: 0 6px 14px rgba(15,23,42,0.05);
+    }
+    .android-card h3 {
+      margin: 0 0 5px;
+      font-size: 0.86rem;
+      color: #111827;
+    }
+    .android-card p {
+      margin: 0;
+      color: #52616f;
+      font-size: 0.73rem;
+      line-height: 1.45;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .chip {
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #e8f5ee;
+      color: #0f5132;
+      font-size: 0.66rem;
+      font-weight: 800;
+    }
+    .mock-field {
+      height: 38px;
+      border: 1px solid #d7dee5;
+      border-radius: 8px;
+      padding: 9px;
+      color: #667789;
+      font-size: 0.74rem;
+      background: #fbfdff;
+    }
+    .mock-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 37px;
+      border-radius: 8px;
+      color: #062414;
+      background: #69db8f;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #dce5eb;
+      background: #ffffff;
+    }
+    .bottom-nav div {
+      padding: 9px 4px;
+      text-align: center;
+      color: #637282;
+      font-size: 0.64rem;
+      font-weight: 800;
+    }
+    .bottom-nav div.active { color: #08873c; }
+    .skeleton {
+      height: 13px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e5edf2, #f8fafc, #e5edf2);
+      background-size: 180% 100%;
+      animation: shimmer 1.15s infinite linear;
+    }
+    @keyframes shimmer {
+      from { background-position: 180% 0; }
+      to { background-position: -180% 0; }
+    }
+    .empty-state, .error-state {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      min-height: 350px;
+      color: #64748b;
+      gap: 10px;
+    }
+    .error-state { color: #b42318; }
+    .big-symbol {
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: #e8f5ee;
+      color: #0f5132;
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0 auto;
+    }
+    .permission-box {
+      margin: auto;
+      width: 92%;
+      border-radius: 18px;
+      padding: 18px;
+      background: #ffffff;
+      box-shadow: 0 14px 45px rgba(15,23,42,0.25);
+      text-align: center;
+    }
+    .permission-box h3 { margin: 10px 0 6px; font-size: 0.95rem; }
+    .permission-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; }
+    .camera-preview {
+      height: 250px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0)),
+        linear-gradient(160deg, #16324f, #244f6f 45%, #162a3d);
+      position: relative;
+      overflow: hidden;
+    }
+    .camera-preview::after {
+      content: "";
+      position: absolute;
+      inset: 44px 58px;
+      border: 2px solid rgba(255,255,255,0.65);
+      border-radius: 18px;
+    }
+    .fab {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: #69db8f;
+      color: #062414;
+      font-weight: 900;
+      justify-self: end;
+      box-shadow: 0 12px 24px rgba(8,135,60,0.28);
+    }
+    .toast {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 18px;
+      border-radius: 8px;
+      padding: 9px 11px;
+      color: #ffffff;
+      background: rgba(17,24,39,0.92);
+      font-size: 0.72rem;
+      font-weight: 700;
+      z-index: 8;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1180px) {
+      .app { grid-template-columns: 240px 1fr; }
+      .simulator {
+        position: fixed;
+        top: 58px;
+        right: 0;
+        bottom: 0;
+        width: min(360px, 94vw);
+        transform: translateX(100%);
+        transition: transform 0.2s ease;
+        z-index: 15;
+        box-shadow: -24px 0 55px rgba(0,0,0,0.36);
+      }
+      body.show-sim .simulator { transform: translateX(0); }
+    }
+    @media (max-width: 820px) {
+      body { overflow: auto; }
+      .topbar { height: auto; min-height: 58px; }
+      .app {
+        height: auto;
+        min-height: calc(100vh - 58px);
+        display: block;
+      }
+      .sidebar { height: 42vh; border-right: 0; border-bottom: 1px solid var(--line); }
+      .workspace { height: auto; display: block; }
+      .upper { display: block; }
+      .splitter { display: none; }
+      .panel { min-height: 420px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { min-width: 0; }
+      .top-actions { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <strong>Curso Android PMDM</strong>
+        <span>Kotlin, Compose, MVVM, Room, Retrofit y APK</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost is-active" data-panel="all" type="button">Todo</button>
+      <button class="btn ghost" data-panel="theory" type="button">Teoria</button>
+      <button class="btn ghost" data-panel="code" type="button">Codigo</button>
+      <button class="btn blue" id="btn-toggle-sim" type="button">Simulador</button>
+      <button class="btn warm" id="btn-class-mode" type="button">Clase</button>
+      <button class="btn primary" id="btn-complete" type="button">Marcar completada</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-tools">
+          <span class="sidebar-title">Lecciones</span>
+          <button class="sidebar-toggle" id="btn-toggle-sidebar" type="button" title="Contraer menu" aria-label="Contraer menu">&lt;</button>
+        </div>
+        <input class="search" id="lesson-search" type="search" placeholder="Buscar leccion, tema o tecnologia">
+        <div class="progress">
+          <div class="progress-row">
+            <span id="progress-text">0/14 completadas</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </div>
+      <ul class="lesson-list" id="lesson-list"></ul>
+    </aside>
+
+    <section class="workspace">
+      <div class="upper">
+        <section class="panel" id="code-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <strong>Codigo Kotlin</strong>
+              <span id="code-file-label">Sin archivo cargado</span>
+            </div>
+            <div class="panel-actions">
+              <button class="btn" id="btn-copy-current-path" type="button">Ruta</button>
+              <button class="btn" id="btn-copy-code" type="button">Copiar</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <pre><code class="language-kotlin" id="code-viewer">// Selecciona una leccion...</code></pre>
+          </div>
+        </section>
+
+        <div class="splitter" id="panel-splitter" title="Arrastra para cambiar el ancho. Doble clic para resetear."></div>
+
+        <section class="panel" id="theory-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <strong>Teoria y guia</strong>
+              <span id="theory-file-label">Sin archivo cargado</span>
+            </div>
+            <div class="panel-actions">
+              <button class="btn" id="btn-copy-project" type="button">Proyecto</button>
+              <button class="btn" id="btn-open-readme" type="button">README</button>
+            </div>
+          </div>
+          <div class="panel-body markdown" id="theory-viewer">Cargando...</div>
+        </section>
+      </div>
+
+    </section>
+
+    <aside class="simulator" id="simulator-panel">
+      <div class="sim-head">
+        <strong id="sim-title">Simulador visual Android</strong>
+        <div class="state-tabs">
+          <button class="btn ghost is-active" data-state="preview" type="button">Preview</button>
+          <button class="btn ghost" data-state="loading" type="button">Loading</button>
+          <button class="btn ghost" data-state="error" type="button">Error</button>
+          <button class="btn ghost" data-state="empty" type="button">Empty</button>
+          <button class="btn ghost" data-state="permission" type="button">Permiso</button>
+          <button class="btn ghost" data-state="camera" type="button">Camara</button>
+        </div>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone" id="phone"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast">Copiado</div>
+
+  <script>
+    const lessons = [
+      { id: 1, section: "Fundamentos", num: "L01", title: "Setup y Gradle", tech: "Kotlin puro", dir: "01-setup-y-gradle", code: "01_IntroAndroid.kt", md: "README.md", sim: "setup" },
+      { id: 2, section: "Fundamentos", num: "L02", title: "Kotlin Essentials", tech: "Kotlin puro", dir: "02-kotlin-essentials", code: "02_KotlinEssentials.kt", md: "README.md", sim: "kotlin" },
+      { id: 3, section: "UI Compose", num: "L03", title: "Compose Basics", tech: "Material 3", dir: "03-compose-basics", code: "03_ComposeBasics.kt", md: "README.md", sim: "compose" },
+      { id: 4, section: "UI Compose", num: "L04", title: "MVVM y UI State", tech: "ViewModel", dir: "04-mvvm-ui-state", code: "04_MVVM_UiState.kt", md: "README.md", sim: "state" },
+      { id: 5, section: "UI Compose", num: "L05", title: "Navigation Compose", tech: "NavHost", dir: "05-navigation", code: "05_Navigation.kt", md: "README.md", sim: "navigation" },
+      { id: 6, section: "UI Compose", num: "L06", title: "Listas y rendimiento", tech: "LazyColumn", dir: "06-listas-y-rendimiento", code: "06_Listas.kt", md: "README.md", sim: "list" },
+      { id: 7, section: "Datos y red", num: "L07", title: "API con Retrofit", tech: "REST", dir: "07-api-retrofit", code: "07_Retrofit.kt", md: "README.md", sim: "api" },
+      { id: 8, section: "Datos y red", num: "L08", title: "Coroutines y Flow", tech: "StateFlow", dir: "08-coroutines-flow", code: "08_Coroutines.kt", md: "README.md", sim: "flow" },
+      { id: 9, section: "Datos y red", num: "L09", title: "Room Database", tech: "SQLite", dir: "09-room-database", code: "09_Room.kt", md: "README.md", sim: "room" },
+      { id: 10, section: "Datos y red", num: "L10", title: "Offline First", tech: "Cache", dir: "10-offline-first", code: "10_OfflineFirst.kt", md: "README.md", sim: "offline" },
+      { id: 11, section: "Calidad y entrega", num: "L11", title: "Testing", tech: "JUnit", dir: "11-testing", code: "11_Testing.kt", md: "README.md", sim: "testing" },
+      { id: 12, section: "Calidad y entrega", num: "L12", title: "Build y APK", tech: "CI/CD", dir: "12-build-apk", code: "12_BuildAPK.kt", md: "README.md", sim: "build" },
+      { id: 13, section: "Dispositivo", num: "L13", title: "Permisos", tech: "Runtime permissions", dir: "13-permisos", code: "13_Permisos.kt", md: "README.md", sim: "permissions" },
+      { id: 14, section: "Dispositivo", num: "L14", title: "Multimedia", tech: "CameraX", dir: "14-multimedia", code: "14_Multimedia.kt", md: "README.md", sim: "media" }
+    ];
+
+    const STORAGE = {
+      current: "android-platform:current-lesson",
+      done: "android-platform:done-lessons",
+      search: "android-platform:search",
+      state: "android-platform:sim-state",
+      sidebar: "android-platform:sidebar-collapsed",
+      sections: "android-platform:section-state",
+      split: "android-platform:code-panel-width",
+      classMode: "android-platform:class-mode"
+    };
+    const rootProject = "templates/proyecto-base-android";
+    const selected = { index: 0, state: localStorage.getItem(STORAGE.state) || "preview" };
+    let completed = new Set(JSON.parse(localStorage.getItem(STORAGE.done) || "[]"));
+    let sectionState = JSON.parse(localStorage.getItem(STORAGE.sections) || "{}");
+
+    const $ = (selector) => document.querySelector(selector);
+    const list = $("#lesson-list");
+    const codeViewer = $("#code-viewer");
+    const theoryViewer = $("#theory-viewer");
+    const codeFileLabel = $("#code-file-label");
+    const theoryFileLabel = $("#theory-file-label");
+    const simTitle = $("#sim-title");
+    const phone = $("#phone");
+    const toast = $("#toast");
+    const upperPanels = $(".upper");
+    const panelSplitter = $("#panel-splitter");
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("is-visible");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("is-visible"), 1700);
+    }
+
+    async function copyText(text, label = "Copiado") {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label);
+      } catch (error) {
+        showToast("No se pudo copiar");
+      }
+    }
+
+    function lessonPath(lesson, file) {
+      return `lessons/${lesson.dir}/${file}`;
+    }
+
+    function fetchPath(path) {
+      return fetch(path).then((response) => {
+        if (!response.ok) throw new Error(`No se pudo cargar ${path}`);
+        return response.text();
+      });
+    }
+
+    function isSectionExpanded(section, filter) {
+      if (filter) return true;
+      if (lessons[selected.index]?.section === section) return true;
+      return sectionState[section] !== false;
+    }
+
+    function saveSectionState() {
+      localStorage.setItem(STORAGE.sections, JSON.stringify(sectionState));
+    }
+
+    function scrollActiveLessonIntoView() {
+      requestAnimationFrame(() => {
+        const active = list.querySelector(".lesson-btn.is-active");
+        if (active) active.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    function renderMenu() {
+      const filter = ($("#lesson-search").value || "").trim().toLowerCase();
+      let html = "";
+      let currentSection = "";
+      lessons.forEach((lesson, index) => {
+        const haystack = `${lesson.num} ${lesson.title} ${lesson.tech} ${lesson.section}`.toLowerCase();
+        if (filter && !haystack.includes(filter)) return;
+        if (lesson.section !== currentSection) {
+          currentSection = lesson.section;
+          const expanded = isSectionExpanded(currentSection, filter);
+          const collapsedClass = expanded ? "" : " is-collapsed";
+          html += `
+            <li>
+              <button class="section-toggle${collapsedClass}" data-section="${escapeHtml(currentSection)}" type="button" aria-expanded="${expanded}">
+                <span class="section-text">${escapeHtml(currentSection)}</span>
+                <span class="section-chevron">v</span>
+              </button>
+            </li>`;
+        }
+        if (!isSectionExpanded(lesson.section, filter)) return;
+        const active = index === selected.index ? " is-active" : "";
+        const done = completed.has(lesson.id) ? " is-done" : "";
+        html += `
+          <li>
+            <button class="lesson-btn${active}" data-index="${index}" type="button">
+              <span class="lesson-num">${lesson.num}</span>
+              <span class="lesson-title"><strong>${lesson.title}</strong><span>${lesson.tech}</span></span>
+              <span class="done-dot${done}"></span>
+            </button>
+          </li>`;
+      });
+      list.innerHTML = html || `<li><button class="section-toggle" type="button"><span class="section-text">Sin resultados</span></button></li>`;
+      scrollActiveLessonIntoView();
+    }
+
+    function updateProgress() {
+      const total = lessons.length;
+      const count = completed.size;
+      const percent = Math.round((count / total) * 100);
+      $("#progress-text").textContent = `${count}/${total} completadas`;
+      $("#progress-percent").textContent = `${percent}%`;
+      $("#progress-fill").style.width = `${percent}%`;
+      const isDone = completed.has(lessons[selected.index].id);
+      $("#btn-complete").textContent = isDone ? "Quitar completada" : "Marcar completada";
+    }
+
+    function setSidebarCollapsed(collapsed) {
+      document.body.classList.toggle("sidebar-collapsed", collapsed);
+      localStorage.setItem(STORAGE.sidebar, collapsed ? "1" : "0");
+      const button = $("#btn-toggle-sidebar");
+      button.textContent = collapsed ? ">" : "<";
+      button.title = collapsed ? "Expandir menu" : "Contraer menu";
+      button.setAttribute("aria-label", button.title);
+      button.setAttribute("aria-expanded", String(!collapsed));
+    }
+
+    function setCodePanelWidth(percent, persist = true) {
+      const clamped = Math.max(28, Math.min(72, Number(percent) || 50));
+      document.documentElement.style.setProperty("--code-panel-width", `${clamped}%`);
+      if (persist) localStorage.setItem(STORAGE.split, String(Math.round(clamped)));
+    }
+
+    function setClassMode(enabled) {
+      document.body.classList.toggle("class-mode", enabled);
+      localStorage.setItem(STORAGE.classMode, enabled ? "1" : "0");
+      const button = $("#btn-class-mode");
+      button.classList.toggle("is-active", enabled);
+      button.textContent = enabled ? "Salir clase" : "Clase";
+    }
+
+    async function loadLesson(index) {
+      selected.index = index;
+      localStorage.setItem(STORAGE.current, String(lessons[index].id));
+      const lesson = lessons[index];
+      sectionState[lesson.section] = true;
+      saveSectionState();
+      renderMenu();
+      updateProgress();
+      renderPhone();
+      codeFileLabel.textContent = lessonPath(lesson, lesson.code);
+      theoryFileLabel.textContent = lessonPath(lesson, lesson.md);
+      simTitle.textContent = `${lesson.num} - ${lesson.title}`;
+
+      codeViewer.textContent = "// Cargando codigo...";
+      theoryViewer.innerHTML = "Cargando teoria...";
+      try {
+        const [code, md] = await Promise.all([
+          fetchPath(lessonPath(lesson, lesson.code)),
+          fetchPath(lessonPath(lesson, lesson.md))
+        ]);
+        codeViewer.textContent = code;
+        Prism.highlightElement(codeViewer);
+        theoryViewer.innerHTML = marked.parse(md);
+      } catch (error) {
+        codeViewer.textContent = `// ${error.message}\n// Comprueba que estas sirviendo la carpeta con un servidor local.`;
+        theoryViewer.innerHTML = `<h2>Contenido no cargado</h2><p>${escapeHtml(error.message)}</p><p>Abre esta plataforma con un servidor local para que el navegador permita leer los archivos del curso.</p>`;
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderPhone() {
+      const lesson = lessons[selected.index];
+      const state = selected.state;
+      phone.innerHTML = `
+        <div class="android-status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="android-app">
+          <div class="android-top">
+            <div class="icon">${lesson.num.replace("L", "")}</div>
+            <div><h2>${escapeHtml(phoneTitle(lesson))}</h2><p>${escapeHtml(lesson.tech)}</p></div>
+          </div>
+          ${phoneContent(lesson, state)}
+        </div>`;
+    }
+
+    function phoneTitle(lesson) {
+      const titles = {
+        setup: "Proyecto PMDM",
+        kotlin: "Kotlin Console",
+        compose: "Compose Preview",
+        state: "UiState Demo",
+        navigation: "Navigation App",
+        list: "Catalogo",
+        api: "Posts API",
+        flow: "Flow Monitor",
+        room: "Tareas Room",
+        offline: "Offline First",
+        testing: "Test Runner",
+        build: "APK Build",
+        permissions: "Permisos",
+        media: "Multimedia"
+      };
+      return titles[lesson.sim] || lesson.title;
+    }
+
+    function phoneContent(lesson, state) {
+      if (state === "loading") return loadingScreen();
+      if (state === "error") return errorScreen();
+      if (state === "empty") return emptyScreen();
+      if (state === "permission") return permissionScreen(lesson);
+      if (state === "camera") return cameraScreen(lesson);
+      return previewScreen(lesson);
+    }
+
+    function loadingScreen() {
+      return `<div class="android-content">
+        <div class="android-card"><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:92%;margin-top:10px"></div><div class="skeleton" style="width:58%;margin-top:10px"></div></div>
+        <div class="android-card"><div class="skeleton" style="width:82%"></div><div class="skeleton" style="width:64%;margin-top:10px"></div></div>
+        <div class="android-card"><div class="skeleton" style="width:76%"></div><div class="skeleton" style="width:94%;margin-top:10px"></div></div>
+      </div>`;
+    }
+
+    function errorScreen() {
+      return `<div class="android-content"><div class="error-state">
+        <div class="big-symbol" style="background:#fee2e2;color:#b42318">!</div>
+        <div><strong>No se pudo cargar</strong><p>Comprueba conexion, permisos o estado del repositorio.</p></div>
+        <div class="mock-button" style="width:120px">Reintentar</div>
+      </div></div>`;
+    }
+
+    function emptyScreen() {
+      return `<div class="android-content"><div class="empty-state">
+        <div class="big-symbol">0</div>
+        <div><strong>Sin datos todavia</strong><p>Crea el primer elemento o sincroniza desde la API.</p></div>
+        <div class="mock-button" style="width:132px">Crear item</div>
+      </div></div>`;
+    }
+
+    function permissionScreen(lesson) {
+      const label = lesson.sim === "media" ? "camara y galeria" : "notificaciones y almacenamiento";
+      return `<div class="android-content" style="align-content:center">
+        <div class="permission-box">
+          <div class="big-symbol">?</div>
+          <h3>Permitir acceso a ${label}</h3>
+          <p>La app necesita este permiso para completar la practica de la leccion.</p>
+          <div class="permission-actions"><div class="mock-field" style="text-align:center">Denegar</div><div class="mock-button">Permitir</div></div>
+        </div>
+      </div>`;
+    }
+
+    function cameraScreen(lesson) {
+      return `<div class="android-content">
+        <div class="camera-preview"></div>
+        <div class="android-card"><h3>${lesson.sim === "media" ? "CameraX activo" : "Preview de dispositivo"}</h3><p>Zona preparada para explicar captura, galeria, permisos o resultado visual.</p></div>
+        <div class="fab">OK</div>
+      </div>`;
+    }
+
+    function previewScreen(lesson) {
+      const map = {
+        setup: setupPreview,
+        kotlin: kotlinPreview,
+        compose: composePreview,
+        state: statePreview,
+        navigation: navPreview,
+        list: listPreview,
+        api: apiPreview,
+        flow: flowPreview,
+        room: roomPreview,
+        offline: offlinePreview,
+        testing: testingPreview,
+        build: buildPreview,
+        permissions: permissionsPreview,
+        media: mediaPreview
+      };
+      return (map[lesson.sim] || composePreview)(lesson);
+    }
+
+    function setupPreview() {
+      return `<div class="android-content">
+        ${card("Entorno listo", "Android Studio, SDK 34, JDK 17 y Gradle sincronizado.")}
+        ${card("Proyecto base", "Abre templates/proyecto-base-android y pulsa Run.")}
+        <div class="chip-row"><span class="chip">Gradle</span><span class="chip">SDK</span><span class="chip">Emulador</span></div>
+      </div>`;
+    }
+
+    function kotlinPreview() {
+      return `<div class="android-content">
+        ${card("Salida de consola", "data class, null safety, lambdas y colecciones.")}
+        <div class="android-card"><pre style="background:#111827!important;color:#dcfce7;padding:10px;border-radius:8px;font-size:.68rem">Usuario(nombre=Ana)
+Total: 42
+Estado: Success</pre></div>
+      </div>`;
+    }
+
+    function composePreview() {
+      return `<div class="android-content">
+        <div class="mock-field">Nombre del alumno</div>
+        <div class="mock-button">Guardar</div>
+        ${card("Composable", "Text, Button, Card, Column, Row, Box y Modifier.")}
+        <div class="chip-row"><span class="chip">remember</span><span class="chip">Material 3</span></div>
+      </div>`;
+    }
+
+    function statePreview() {
+      return `<div class="android-content">
+        ${card("UiState.Success", "La pantalla se pinta desde un estado unico observable.")}
+        ${card("ViewModel", "Eventos de UI hacia arriba, estado hacia abajo.")}
+        <div class="mock-button">Cambiar estado</div>
+      </div>`;
+    }
+
+    function navPreview() {
+      return `<div class="android-content">
+        ${card("Inicio", "Ruta: home")}
+        ${card("Detalle #42", "Argumentos con NavController.")}
+        <div class="bottom-nav"><div class="active">Home</div><div>Buscar</div><div>Perfil</div></div>
+      </div>`;
+    }
+
+    function listPreview() {
+      return `<div class="android-content">
+        ${card("Producto Android", "LazyColumn con keys estables y estado de scroll.")}
+        ${card("Jetpack Compose", "Elemento reutilizable con acciones.")}
+        ${card("Material 3", "Separacion visual y rendimiento.")}
+        <div class="fab">+</div>
+      </div>`;
+    }
+
+    function apiPreview() {
+      return `<div class="android-content">
+        ${card("GET /posts", "Retrofit + kotlinx.serialization.")}
+        ${card("Post 1", "Respuesta convertida a modelo Kotlin.")}
+        ${card("Post 2", "Manejo de errores con wrapper de resultado.")}
+      </div>`;
+    }
+
+    function flowPreview() {
+      return `<div class="android-content">
+        ${card("StateFlow", "La UI observa cambios en caliente.")}
+        ${card("viewModelScope", "Trabajo asincrono cancelable con lifecycle.")}
+        <div class="chip-row"><span class="chip">map</span><span class="chip">combine</span><span class="chip">collect</span></div>
+      </div>`;
+    }
+
+    function roomPreview() {
+      return `<div class="android-content">
+        ${card("Tareas", "DAO con Flow<List<TodoEntity>>.")}
+        ${card("Comprar material", "Persistido localmente en SQLite.")}
+        ${card("Preparar entrega", "Insert, update, delete y queries.")}
+      </div>`;
+    }
+
+    function offlinePreview() {
+      return `<div class="android-content">
+        ${card("Modo offline", "La UI sigue funcionando con cache local.")}
+        ${card("Sincronizacion", "API remota + Room + repository pattern.")}
+        <div class="status-note" style="margin:0;color:#0f5132;background:#e8f5ee;border-color:#bbf7d0">Ultima sync: hace 2 min</div>
+      </div>`;
+    }
+
+    function testingPreview() {
+      return `<div class="android-content">
+        ${card("ViewModelTest", "Given estado inicial, when evento, then UiState esperado.")}
+        ${card("3 tests passed", "Fakes para repositorio y coroutines controladas.")}
+        <div class="chip-row"><span class="chip">JUnit</span><span class="chip">Turbine</span></div>
+      </div>`;
+    }
+
+    function buildPreview() {
+      return `<div class="android-content">
+        ${card("assembleDebug", "APK generado correctamente.")}
+        ${card("GitHub Actions", "test, lint y assembleDebug en cada entrega.")}
+        <div class="mock-button">Descargar APK</div>
+      </div>`;
+    }
+
+    function permissionsPreview() {
+      return `<div class="android-content">
+        ${card("Permiso concedido", "ActivityResultContracts y rationale antes de solicitar.")}
+        ${card("Estado del permiso", "Mostrar UI distinta si el usuario deniega.")}
+      </div>`;
+    }
+
+    function mediaPreview() {
+      return `<div class="android-content">
+        <div class="camera-preview"></div>
+        ${card("Galeria", "Seleccion de imagen con contracts modernos.")}
+        ${card("Audio", "Reproduccion basica con MediaPlayer.")}
+      </div>`;
+    }
+
+    function card(title, body) {
+      return `<div class="android-card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></div>`;
+    }
+
+    list.addEventListener("click", (event) => {
+      const sectionButton = event.target.closest("[data-section]");
+      if (sectionButton) {
+        const section = sectionButton.dataset.section;
+        sectionState[section] = !isSectionExpanded(section, $("#lesson-search").value.trim().toLowerCase());
+        saveSectionState();
+        renderMenu();
+        return;
+      }
+      const button = event.target.closest("[data-index]");
+      if (!button) return;
+      loadLesson(Number(button.dataset.index));
+    });
+
+    $("#lesson-search").addEventListener("input", (event) => {
+      localStorage.setItem(STORAGE.search, event.target.value);
+      renderMenu();
+    });
+
+    $("#btn-complete").addEventListener("click", () => {
+      const id = lessons[selected.index].id;
+      if (completed.has(id)) completed.delete(id);
+      else completed.add(id);
+      localStorage.setItem(STORAGE.done, JSON.stringify(Array.from(completed)));
+      renderMenu();
+      updateProgress();
+    });
+
+    $("#btn-copy-code").addEventListener("click", () => copyText(codeViewer.textContent, "Codigo copiado"));
+    $("#btn-copy-current-path").addEventListener("click", () => copyText(lessonPath(lessons[selected.index], lessons[selected.index].code), "Ruta del codigo copiada"));
+    $("#btn-copy-project").addEventListener("click", () => copyText(rootProject, "Ruta del proyecto copiada"));
+    $("#btn-open-readme").addEventListener("click", () => copyText(lessonPath(lessons[selected.index], "README.md"), "Ruta copiada"));
+    $("#btn-toggle-sidebar").addEventListener("click", () => {
+      setSidebarCollapsed(!document.body.classList.contains("sidebar-collapsed"));
+    });
+
+    document.addEventListener("click", (event) => {
+      const copyButton = event.target.closest("[data-copy]");
+      if (copyButton) copyText(copyButton.dataset.copy);
+    });
+
+    document.querySelectorAll("[data-state]").forEach((button) => {
+      button.addEventListener("click", () => {
+        selected.state = button.dataset.state;
+        localStorage.setItem(STORAGE.state, selected.state);
+        document.querySelectorAll("[data-state]").forEach((item) => item.classList.toggle("is-active", item === button));
+        renderPhone();
+      });
+    });
+
+    document.querySelectorAll("[data-panel]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const mode = button.dataset.panel;
+        document.querySelectorAll("[data-panel]").forEach((item) => item.classList.toggle("is-active", item === button));
+        upperPanels.classList.toggle("mode-code", mode === "code");
+        upperPanels.classList.toggle("mode-theory", mode === "theory");
+        $("#code-panel").style.display = mode === "theory" ? "none" : "flex";
+        panelSplitter.style.display = mode === "all" ? "block" : "none";
+        $("#theory-panel").style.display = mode === "code" ? "none" : "flex";
+      });
+    });
+
+    $("#btn-toggle-sim").addEventListener("click", () => {
+      document.body.classList.toggle("show-sim");
+    });
+
+    $("#btn-class-mode").addEventListener("click", () => {
+      setClassMode(!document.body.classList.contains("class-mode"));
+    });
+
+    panelSplitter.addEventListener("dblclick", () => setCodePanelWidth(50));
+
+    panelSplitter.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      panelSplitter.setPointerCapture(event.pointerId);
+      document.body.classList.add("resizing-panels");
+
+      const onMove = (moveEvent) => {
+        const rect = upperPanels.getBoundingClientRect();
+        const percent = ((moveEvent.clientX - rect.left) / rect.width) * 100;
+        setCodePanelWidth(percent);
+      };
+
+      const onUp = () => {
+        document.body.classList.remove("resizing-panels");
+        panelSplitter.removeEventListener("pointermove", onMove);
+        panelSplitter.removeEventListener("pointerup", onUp);
+        panelSplitter.removeEventListener("pointercancel", onUp);
+      };
+
+      panelSplitter.addEventListener("pointermove", onMove);
+      panelSplitter.addEventListener("pointerup", onUp);
+      panelSplitter.addEventListener("pointercancel", onUp);
+    });
+
+    function boot() {
+      $("#lesson-search").value = localStorage.getItem(STORAGE.search) || "";
+      setCodePanelWidth(Number(localStorage.getItem(STORAGE.split)) || 50, false);
+      setSidebarCollapsed(localStorage.getItem(STORAGE.sidebar) === "1");
+      setClassMode(localStorage.getItem(STORAGE.classMode) === "1");
+      const savedId = Number(localStorage.getItem(STORAGE.current));
+      const startIndex = lessons.findIndex((lesson) => lesson.id === savedId);
+      const stateButton = document.querySelector(`[data-state="${selected.state}"]`);
+      if (stateButton) {
+        document.querySelectorAll("[data-state]").forEach((item) => item.classList.toggle("is-active", item === stateButton));
+      }
+      loadLesson(startIndex >= 0 ? startIndex : 0);
+    }
+
+    boot();
+  </script>
+</body>
+</html>

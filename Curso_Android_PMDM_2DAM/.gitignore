@@ -1,0 +1,56 @@
+# ============================================================
+# .gitignore — Curso Android PMDM 2º DAM
+# ============================================================
+
+# ── Archivos locales de Android Studio / IntelliJ ───────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# ── Gradle build cache y outputs ────────────────────────────
+.gradle/
+build/
+**/build/
+out/
+
+# ── SDK local (ruta específica de cada máquina) ─────────────
+# NUNCA subas este archivo — contiene la ruta de tu SDK local
+local.properties
+
+# ── Keystore y credenciales de firma ────────────────────────
+# La clave privada NUNCA debe subirse a Git
+*.jks
+*.keystore
+keystore/
+signing.properties
+
+# ── Archivos de Gradle generados localmente ─────────────────
+gradle-app.setting
+.gradletasknamecache
+
+# ── Capturas de Lint (artefactos de CI, no código fuente) ───
+lint-results*.html
+lint-results*.xml
+
+# ── APK y AAB generados ─────────────────────────────────────
+*.apk
+*.aab
+*.ap_
+
+# ── Archivos de cobertura de tests ──────────────────────────
+*.exec
+*.ec
+
+# ── Archivos temporales del sistema ─────────────────────────
+*.swp
+*.swo
+*~
+Thumbs.db
+ehthumbs.db
+
+# ── Variables de entorno con credenciales ───────────────────
+.env
+.env.local
+secrets.properties
